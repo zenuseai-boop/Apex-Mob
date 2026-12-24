@@ -1,0 +1,52 @@
+/* Apex Pro - 3D Workspace (js/ws3d.js): same glass language as the editor - bar header, glass pills, accent gradient on the lit tool */
+.ws3{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);z-index:80;display:flex;flex-direction:column;background:var(--bg);color:#fff;
+  visibility:hidden;opacity:0;transform:scale(.985);pointer-events:none;transition:opacity 160ms ease,transform 200ms cubic-bezier(.2,.9,.3,1),visibility 0s linear 200ms}
+.ws3.on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity 160ms ease,transform 200ms cubic-bezier(.2,.9,.3,1),visibility 0s}
+.ws3-top{position:relative;z-index:8;height:13rem;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 2.2rem;background:var(--bar)}
+.ws3-top h2{position:absolute;left:50%;transform:translateX(-50%);font-size:5.4rem;font-weight:700;max-width:56%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.ws3-top .gbtn{width:8.8rem;height:8.8rem;border-radius:50%}
+.ws3-top svg{width:4.4rem;height:4.4rem}
+.ws3-vp{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(120% 70% at 85% -10%,color-mix(in srgb,var(--accent-c2) 22%,transparent),transparent 60%),radial-gradient(90% 60% at -10% 110%,color-mix(in srgb,var(--accent-c3) 16%,transparent),transparent 60%),var(--bg)}
+.ws3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.ws3-cv:active{cursor:grabbing}
+.ws3 .glass{text-shadow:none}
+/* view chip + time */
+.ws3-chip{position:absolute;left:2.4rem;top:2.4rem;z-index:3;display:flex;align-items:center;gap:1.2rem;height:8.4rem;padding:0 2.4rem 0 3rem;border-radius:4.2rem;font-size:3.8rem;font-weight:700}
+.ws3-chip b{font-weight:700}
+.ws3-chip svg{width:3.4rem;height:3.4rem;opacity:.85;transform:rotate(0deg)}
+.ws3-tm{position:absolute;right:2.4rem;top:2.4rem;z-index:3;display:flex;align-items:center;height:8.4rem;padding:0 3rem;border-radius:4.2rem;font-size:3.8rem;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
+.ws3-hint{position:absolute;left:50%;top:13.6rem;transform:translate(-50%,-.8rem);z-index:3;max-width:88%;padding:2rem 3.4rem;border-radius:4.4rem;font-size:3.4rem;font-weight:600;text-align:center;line-height:1.3;opacity:0;pointer-events:none;transition:opacity 220ms ease,transform 240ms cubic-bezier(.2,.9,.3,1)}
+.ws3-hint.on{opacity:1;transform:translate(-50%,0)}
+/* bottom tool pill */
+.ws3-bar{position:absolute;left:50%;bottom:4.2rem;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:1rem;padding:1.3rem 1.8rem;border-radius:6rem;max-width:calc(100% - 4rem)}
+.ws3-b{width:8.6rem;height:8.6rem;flex:none;display:grid;place-items:center;border-radius:50%;color:inherit;background:transparent;transition:background-color 120ms ease,transform 120ms ease,opacity 120ms ease}
+.ws3-b svg{width:4.8rem;height:4.8rem}
+.ws3-b:active{transform:scale(.93);background-color:rgba(255,255,255,.16)}
+.ws3-b.cur{background-image:var(--grad);box-shadow:var(--glow-soft),inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
+.ws3-b.dis{opacity:.38;pointer-events:none}
+.ws3-sp{width:1px;height:5.4rem;flex:none;margin:0 .6rem;background:rgba(255,255,255,.22)}
+.ws3-play{background-color:rgba(255,255,255,.14)}
+/* time scrub above the pill */
+.ws3-sc{position:absolute;left:5rem;right:5rem;bottom:20.6rem;height:7rem;z-index:3;touch-action:none;--f:0}
+.ws3-tr,.ws3-fl{position:absolute;left:0;top:50%;height:1.3rem;margin-top:-.65rem;border-radius:1rem}
+.ws3-tr{right:0;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.16)}
+.ws3-fl{width:calc(var(--f)*100%);background-image:var(--grad);box-shadow:var(--glow-soft)}
+.ws3-th{position:absolute;top:50%;left:calc(var(--f)*(100% - 4.6rem));width:4.6rem;height:4.6rem;margin-top:-2.3rem;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4),0 0 0 .7rem rgba(255,255,255,.14)}
+.ws3-menu{z-index:6;min-width:44rem}
+.ws3-menu.on{display:block}
+/* the toast would sit on top of the pill */
+body.ws3-open .toast{bottom:calc(34rem + env(safe-area-inset-bottom,0px))}
+/* layer list menu: the entry that switches into the workspace */
+.lmenu button[data-a="ws3"]{margin-top:.8rem;border-top:1px solid rgba(255,255,255,.16);border-radius:0 0 2.6rem 2.6rem}
+/* light theme */
+html[data-ui="light"] .ws3{color:#0b0b0d}
+html[data-ui="light"] .ws3-top h2{color:#0b0b0d}
+html[data-ui="light"] .ws3-vp{background:radial-gradient(120% 70% at 85% -10%,color-mix(in srgb,var(--accent-c2) 12%,transparent),transparent 60%),var(--bg)}
+html[data-ui="light"] .ws3-sp{background:rgba(0,0,0,.14)}
+html[data-ui="light"] .ws3-b:active{background-color:rgba(0,0,0,.08)}
+html[data-ui="light"] .ws3-b.cur{color:#fff}
+html[data-ui="light"] .ws3-play{background-color:rgba(0,0,0,.07)}
+html[data-ui="light"] .ws3-tr{background:rgba(0,0,0,.10);border-color:rgba(0,0,0,.08)}
+html[data-ui="light"] .lmenu button[data-a="ws3"]{border-top-color:rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:reduce){.ws3,.ws3.on,.ws3-hint{transition:none}}

@@ -1,0 +1,130 @@
+/* ===== tfhud.css - bottom transform panel (notched dark-tint glass sheet) =====
+   blue orb (flies up from the blue switch) in the notch, back switch (left), axis switch (right),
+   value above the ruler slider, Position / Scale / Rotation / Opacity tabs.  All sizes in rem (rem = screen width / 100). */
+.tfh{--tf-fg:#fff;--tf-chip:rgba(255,255,255,.09);--tf-chip-on:rgba(255,255,255,.2);--tf-tick:rgba(198,206,212,.62);--tf-ln:rgba(255,255,255,.17);
+ --tf-bg:rgba(12,17,25,.66);--tf-menu:rgba(16,21,30,.80);--tf-ring:rgba(255,255,255,.26);--tf-selfg:#fff;--tf-pin:var(--accent-bright,#2ea8ff);
+ position:absolute;left:0;right:0;bottom:0;height:calc(55rem + env(safe-area-inset-bottom,0px));z-index:22;pointer-events:none;color:var(--tf-fg);
+ visibility:hidden;transition:visibility 0s linear .66s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tfh.on{visibility:visible;transition-delay:0s}
+.tfh *{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.tfh :where(button){font-family:inherit;padding:0;margin:0}
+
+/* ---- the sheet ---- */
+.tfh-sh{position:absolute;inset:0;pointer-events:none;transform:translateY(106%);
+ transition:transform .46s cubic-bezier(.5,0,.75,0)}
+.tfh.on .tfh-sh{transform:none;transition:transform .62s cubic-bezier(.2,1,.3,1)}
+.tfh-bg{position:absolute;inset:0;background-color:var(--tf-bg);background-image:var(--glass-bg);
+ -webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
+ -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.tfh.on .tfh-bg{pointer-events:auto}
+.tfh-ln{position:absolute;left:0;top:0;width:100%;height:55rem;overflow:visible;pointer-events:none}
+.tfh-ln path{stroke:var(--tf-ln);stroke-width:1;vector-effect:non-scaling-stroke;fill:none}
+
+/* ---- round switches (back / axis) ---- */
+.tfh-bk,.tfh-axb{position:absolute;top:9.8rem;width:13.7rem;height:13.7rem;border-radius:50%;display:grid;place-items:center;color:var(--tf-fg);border:0;
+ background:var(--tf-chip);pointer-events:none;touch-action:none;transition:background-color .18s,transform .2s cubic-bezier(.2,.9,.3,1)}
+.tfh-bk{left:5.4rem}
+.tfh-axb{right:5.4rem}
+.tfh.on .tfh-bk,.tfh.on .tfh-axb{pointer-events:auto}
+.tfh-bk svg{width:7.2rem;height:7.2rem;transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+.tfh-bk:active{background:var(--tf-chip-on)}.tfh-bk:active svg{transform:translateX(-.8rem) scale(.92)}
+.tfh-axb b{font-size:7rem;font-weight:800;line-height:1;transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+.tfh-axb b.sm{font-size:5.2rem}
+.tfh-axb.dn{background:var(--tf-chip-on)}.tfh-axb.dn b{transform:scale(.9)}
+
+/* ---- blue orb (it is its own element: it flies from the blue switch into the notch) ---- */
+.tfh-ob{position:absolute;top:2.9rem;width:19rem;height:19rem;left:calc(50% - 9.5rem);border-radius:50%;color:#fff;z-index:3;opacity:0;pointer-events:none;will-change:transform;
+ transition:opacity .18s ease,box-shadow .2s ease;
+ background-color:#1566f0;
+ background-image:radial-gradient(75% 70% at 32% 24%,rgba(190,235,255,.95) 0%,rgba(110,195,255,.55) 34%,rgba(40,130,255,0) 70%),
+  radial-gradient(90% 90% at 70% 85%,rgba(20,110,255,.9) 0%,rgba(10,70,210,0) 65%),
+  radial-gradient(120% 120% at 50% 50%,#2f9bff 0%,#1a74ff 55%,#0b4fd6 100%);
+ border:.34rem solid rgba(165,220,255,.92);
+ box-shadow:inset 0 0 3.4rem rgba(150,215,255,.75),inset 0 -1.2rem 2rem rgba(0,60,200,.45),inset 0 .5rem 1rem rgba(255,255,255,.55),0 .8rem 2rem rgba(0,20,90,.42)}
+.tfh-ob.show{opacity:1}
+.tfh.on .tfh-ob.live{pointer-events:auto}
+.tfh-ob svg{position:absolute;left:50%;top:50%;width:10rem;height:10rem;margin:-5rem 0 0 -5rem;filter:drop-shadow(0 .2rem .5rem rgba(0,40,160,.45));
+ transition:transform .46s cubic-bezier(.2,.9,.3,1),opacity .3s ease}
+.tfh-ob .o-tf{width:7.2rem;height:7.2rem;margin:-3.6rem 0 0 -3.6rem;opacity:1;transform:none}
+.tfh-ob .o-st{opacity:0;transform:rotate(-90deg) scale(.4)}
+.tfh-ob.star .o-tf{opacity:0;transform:rotate(90deg) scale(.4)}
+.tfh-ob.star .o-st{opacity:1;transform:none}
+.tfh-ob.live:active svg.o-st{transform:scale(.9)}
+/* playhead is on a keyframe of this property -> bright ring around the orb */
+.tfh-ob.kf{box-shadow:inset 0 0 3.4rem rgba(150,215,255,.75),inset 0 -1.2rem 2rem rgba(0,60,200,.45),inset 0 .5rem 1rem rgba(255,255,255,.55),0 0 0 .55rem rgba(255,255,255,.9),0 .8rem 2rem rgba(0,20,90,.42)}
+
+/* ---- value + ruler slider ---- */
+.tfh-val{position:absolute;left:50%;top:24.9rem;width:26rem;height:5.2rem;margin-left:-13rem;display:grid;place-items:center;z-index:2;
+ font-size:4.4rem;font-weight:800;line-height:1;color:var(--tf-fg);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;pointer-events:none;
+ text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tfh.on .tfh-val{pointer-events:auto}
+.tfh-rl{position:absolute;left:0;right:0;top:24.4rem;height:16rem;touch-action:none;cursor:ew-resize;pointer-events:none;overflow:hidden;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 7%,#000 24%,#000 76%,rgba(0,0,0,.5) 93%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 7%,#000 24%,#000 76%,rgba(0,0,0,.5) 93%,transparent 100%)}
+.tfh.on .tfh-rl{pointer-events:auto}
+.tfh-tk{position:absolute;inset:auto;top:0;bottom:0;left:0;width:0;will-change:left;
+ background-image:linear-gradient(90deg,transparent calc(50% - .1rem),var(--tf-tick) calc(50% - .1rem),var(--tf-tick) calc(50% + .1rem),transparent calc(50% + .1rem));
+ background-repeat:repeat-x;background-size:4.2rem 3.7rem;background-position:50% 50%;
+ -webkit-mask-image:none;mask-image:none}
+.tfh-z{position:absolute;top:50%;height:3.7rem;margin-top:-1.85rem;width:.3rem;border-radius:.15rem;background:var(--tf-pin);pointer-events:none}
+.tfh-ph{position:absolute;left:50%;top:30.6rem;width:3rem;height:9.6rem;margin-left:-1.5rem;pointer-events:none;z-index:2;fill:var(--tf-pin);
+ transform-origin:50% 0;transition:transform .15s,filter .15s}
+.tfh-ph.drag{transform:scaleY(1.05)}
+
+/* ---- tabs ---- */
+.tfh-tabs{position:absolute;left:2.4rem;right:2.4rem;top:42.6rem;height:10.7rem;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.tfh-t{height:10.7rem;padding:0 4.1rem;border:0;border-radius:3.7rem;background:transparent;color:var(--tf-fg);font-size:3.8rem;font-weight:800;line-height:1;white-space:nowrap;position:relative;z-index:1;
+ pointer-events:none;touch-action:manipulation;transition:background-color .26s ease,color .2s ease,transform .2s cubic-bezier(.2,.9,.3,1)}
+.tfh.on .tfh-t{pointer-events:auto}
+.tfh-t.on{color:var(--tf-selfg)}
+/* the theme switch slides from tab to tab */
+.tfh-sel{position:absolute;top:0;left:0;width:0;height:10.7rem;border-radius:3.7rem;pointer-events:none;background-image:var(--grad);
+ box-shadow:inset 0 0 0 .1rem rgba(255,255,255,.42),var(--glow-soft),inset 0 1px 0 rgba(255,255,255,.3);
+ transition:left .42s cubic-bezier(.2,1,.3,1),width .42s cubic-bezier(.2,1,.3,1)}
+.tfh-t:active{transform:scale(.95)}
+
+/* ---- axis menu: Y / X pill that opens above the axis switch (hold) ---- */
+.tfh-mn{position:absolute;left:80.3rem;top:7.4rem;width:16.2rem;padding:1.5rem;border-radius:8.1rem;display:flex;flex-direction:column;align-items:center;gap:1.1rem;z-index:4;
+ background-color:var(--tf-menu);background-image:var(--glass-bg);border:.2rem solid var(--tf-ring);
+ -webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+ box-shadow:inset 0 0 0 .5rem rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(0,0,0,.4);
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(calc(-100% + 3rem)) scale(.7);transform-origin:50% 100%;
+ transition:opacity .16s ease,transform .24s cubic-bezier(.4,0,.6,1),visibility 0s linear .24s}
+.tfh-mn.on{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-100%);transition:opacity .2s ease,transform .42s cubic-bezier(.2,1.1,.3,1),visibility 0s}
+.tfh-mi{position:relative;width:12.2rem;height:12.2rem;border-radius:50%;display:grid;place-items:center;border:0;color:#fff;font-size:6.4rem;font-weight:800;
+ background-color:rgba(255,255,255,.10);transition:background-color .15s,transform .15s}
+.tfh-mi b{font-weight:800}
+.tfh-mi.hot{background-color:rgba(255,255,255,.24);transform:scale(1.07)}
+.tfh-mi.on{background-color:#1566f0;
+ background-image:radial-gradient(75% 70% at 32% 24%,rgba(190,235,255,.9) 0%,rgba(110,195,255,.5) 34%,rgba(40,130,255,0) 70%),radial-gradient(120% 120% at 50% 50%,#2f9bff 0%,#1a74ff 55%,#0b4fd6 100%);
+ box-shadow:inset 0 0 2.2rem rgba(150,215,255,.7)}
+
+/* ---- opening the panel tucks the trim / layer glass bar away, closing brings it back ---- */
+#editor.tfh-on .lyrbar,#editor.tfh-on .lyrbar.on{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,2.6rem) scale(.9);
+ transition:opacity 200ms ease,transform 300ms cubic-bezier(.4,0,.6,1),visibility 0s linear 300ms}
+#editor:has(.glass.on) .lyrbar{transition:opacity 200ms ease,transform 300ms cubic-bezier(.4,0,.6,1),visibility 0s linear 300ms;transform:translate(-50%,2.6rem) scale(.9)}
+
+/* ---- light mode: white sheet, black text, flat (no glow) ---- */
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh{--tf-fg:#101114;--tf-chip:rgba(0,0,0,.06);--tf-chip-on:rgba(0,0,0,.12);--tf-tick:rgba(0,0,0,.30);--tf-ln:rgba(0,0,0,.10);
+ --tf-bg:rgba(250,250,252,.96);--tf-menu:#fff;--tf-ring:rgba(0,0,0,.12);--tf-pin:var(--accent-c1,#0a84ff);color:#101114}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-bg{background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-val,
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-axb b{text-shadow:none;color:#101114}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-t{color:#101114}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-t.on{color:#fff}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-sel{box-shadow:none}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-mn{background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 40px rgba(0,0,0,.16)}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-mi{background-color:#f1f1f3;color:#101114}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-mi.hot{background-color:#e3e3e8}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-mi.on{background-color:var(--accent-c1,#0a84ff);background-image:none;box-shadow:none;color:#fff}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-ob,
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-ob.kf{box-shadow:inset 0 0 3.4rem rgba(150,215,255,.5),inset 0 .5rem 1rem rgba(255,255,255,.55),0 .8rem 1.6rem rgba(20,60,160,.25)}
+html[data-ui="light"][data-ui] body:is(.hasnav,:not(.hasnav)) .tfh-ob.kf{box-shadow:inset 0 .5rem 1rem rgba(255,255,255,.55),0 0 0 .55rem #101114}
+
+/* ---- slider grab zone: tall invisible strip over the ruler (the thin ruler alone was easy to miss on a phone) ---- */
+.tfh{touch-action:none}
+.tfh-hit{position:absolute;left:0;right:0;top:20.4rem;height:21.8rem;touch-action:none;cursor:ew-resize;pointer-events:none;
+ -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.tfh.on .tfh-hit{pointer-events:auto}
+.tfh-rl,.tfh-val,.tfh-tk{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tfh.on .tfh-rl{pointer-events:none}   /* the grab zone (tfh-hit) takes the touches */

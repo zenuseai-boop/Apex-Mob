@@ -1,0 +1,31 @@
+/* Apex Cut mobile - draggable add switch + horizontal / vertical tool tab (see js/dock.js) */
+.fab{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.gpill button{transition:background 108ms,opacity 90ms}
+
+/* free mode: the dock covers the editor, the switch sits wherever it was dropped */
+.tools.free{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;height:auto!important;
+  padding:0!important;display:block!important;gap:0!important;background:none!important;border:0!important}
+.tools.free .fab{position:absolute!important;left:var(--fx,0)!important;top:var(--fy,0)!important;right:auto!important;bottom:auto!important;margin:0!important;order:0;z-index:3}
+.tools.free.drag .fab{transition:opacity 132ms ease,box-shadow 180ms ease,visibility 0s!important;transform:scale(1.07)}
+.tools.free .gpill{position:absolute!important;left:var(--px,0)!important;top:var(--py,0)!important;margin:0!important;flex:none!important;z-index:2;
+  display:flex!important;align-items:center;justify-content:flex-start!important;gap:var(--pg,2.2rem)!important;
+  overflow-x:auto;overflow-y:hidden;transform-origin:left center}
+.tools.free .gpill button{margin:0!important;flex:none}
+
+/* horizontal tab (switch on the left end, or the right end when it flips) */
+.tools.free:not(.vert) .gpill{width:var(--pw,60rem)!important;height:13.5rem!important;flex-direction:row;padding:0 1.2rem 0 14rem!important;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}
+.tools.free:not(.vert) .gpill button{scroll-snap-align:start}
+.tools.free.rev:not(.vert) .gpill{padding:0 14rem 0 1.2rem!important;transform-origin:right center}
+
+/* vertical tab (switch on the top end, or the bottom end when it flips) */
+.tools.free.vert .gpill{width:13.5rem!important;height:var(--ph,60rem)!important;flex-direction:column;padding:14rem 0 1.2rem!important;
+  overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity;transform-origin:center top;border-radius:6.8rem}
+.tools.free.vert .gpill button{scroll-snap-align:start}
+.tools.free.vert.rev .gpill{padding:1.2rem 0 14rem!important;transform-origin:center bottom}
+
+/* snap points must respect the switch zone, otherwise the first tool snaps underneath the switch and vanishes */
+.gpill:not(.four){scroll-padding-left:14rem}
+.tools.free.rev:not(.vert) .gpill{scroll-padding-left:1.2rem}
+.tools.free.vert .gpill{scroll-padding-left:0;scroll-padding-top:14rem}
+.tools.free.vert.rev .gpill{scroll-padding-top:1.2rem}

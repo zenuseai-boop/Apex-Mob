@@ -1,0 +1,29 @@
+/* ===== pscompact.css - Project Settings: compact one-screen layout (2-column cards, no long scrolling list) ===== */
+.ps{padding:2rem 2.2rem 2.2rem;border-radius:4.4rem;overflow:auto;display:flex;flex-direction:column;gap:1.3rem}
+.ps-h{margin-bottom:.2rem}
+.ps-h b{font-size:4.2rem}.ps-h small{font-size:2.6rem}
+.ps-card{background:var(--inset-bg);border:var(--inset-edge);box-shadow:var(--inset-sh);border-radius:3.2rem;padding:1.4rem 1.5rem 1.5rem;min-width:0}
+.ps-s{font-size:2.3rem;letter-spacing:.12em;margin:0 0 1.1rem .3rem}
+.ps-row{gap:1rem}
+.ps .ps-c{height:7.4rem;border-radius:2.4rem;font-size:2.7rem;gap:.9rem;min-width:0;padding:0 .4rem;white-space:nowrap}
+.ps .ps-c svg{width:3.4rem;height:3.4rem;flex:none}
+.ps-top{display:grid;grid-template-columns:1.18fr 1fr;gap:1.3rem;align-items:stretch}
+.ps-col{display:flex;flex-direction:column;gap:1.3rem;min-width:0}
+.ps-col .ps-card{flex:1}
+.ps-rt{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.ps .ps-rt .ps-c{height:10.6rem;flex-direction:column;gap:.7rem;font-size:2.5rem}
+.ps-rt .ps-c i{border-width:.3rem;border-radius:.5rem}
+.ps-two{display:grid;grid-template-columns:1fr 1.18fr;gap:1.3rem;align-items:stretch}
+.ps-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.ps .ps-g3 .ps-c{font-size:2.4rem;padding:0}
+.ps .ps-sw{width:8.6rem;height:8.6rem}
+.ps .ps-sws{justify-content:space-between}
+.ps-tgs{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.ps .ps-tg{margin:0;padding:1.3rem 1.5rem;gap:1.1rem;background:var(--inset-bg);border:var(--inset-edge);box-shadow:var(--inset-sh);border-radius:3.2rem;min-width:0}
+.ps .ps-tg>svg{width:4.2rem;height:4.2rem;flex:none;opacity:.9}
+.ps .ps-tg>span{flex:1;min-width:0;display:block}
+.ps .ps-tg b{display:block;font-size:2.7rem;font-weight:700;line-height:1.15}
+.ps .ps-tg small{display:block;font-size:2.1rem;font-weight:500;line-height:1.2;color:var(--text-dim);margin-top:.3rem}
+.ps .ps-sw2{width:10.4rem;height:5.8rem;border-radius:2.9rem;flex:none}
+.ps .ps-sw2::after{top:.55rem;left:.55rem;width:4.5rem;height:4.5rem}
+.ps .ps-sw2.on::after{transform:translateX(4.6rem)}

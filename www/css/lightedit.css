@@ -1,0 +1,87 @@
+/* ===== lightedit.css - Light UI inside the editor + NO glow in light mode (loaded last) ===== */
+html[data-ui="light"]{--glow:0 0 0 0 transparent;--glow-soft:0 0 0 0 transparent}
+html[data-ui="light"] body{--glow:0 0 0 0 transparent;--glow-soft:0 0 0 0 transparent}
+html[data-ui="light"] body:not(.hasnav){color-scheme:light;--bg:#f2f2f4;--bar:#ffffff;--lane:#ececef;--line:#e1e1e5;--text:#0b0b0d;--text-dim:#6e6e76;--tile:#ffffff;
+ --glass-bg:linear-gradient(180deg,rgba(255,255,255,.94),rgba(246,249,253,.86));--glass-edge:1px solid rgba(0,0,0,.10);
+ --glass-sh:0 8px 30px rgba(0,0,0,.16),inset 0 1px 0 #fff;--glass-blur:blur(24px) saturate(140%);
+ --ib-bg:#ffffff;--ib-edge:1px solid rgba(0,0,0,.12);--ib-sh:0 2px 8px rgba(0,0,0,.10);
+ --inset-bg:rgba(0,0,0,.05);--inset-edge:1px solid rgba(0,0,0,.13);--inset-sh:none;--tile-bg:rgba(0,0,0,.05);color:#0b0b0d}
+/* chrome */
+html[data-ui="light"] body:not(.hasnav) .ed-top{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+html[data-ui="light"] body:not(.hasnav) .stage{background:#e4e4e8}
+html[data-ui="light"] body:not(.hasnav) .ctrl{background:#fff;border-top-color:#e1e1e5}
+html[data-ui="light"] body:not(.hasnav) .ib{color:#16181d}
+html[data-ui="light"] body:not(.hasnav) .ib:active{background:rgba(0,0,0,.08)}
+html[data-ui="light"] body:not(.hasnav) .ib.on{color:var(--focus)}
+html[data-ui="light"] body:not(.hasnav) .sep{background:rgba(0,0,0,.16)}
+html[data-ui="light"] body:not(.hasnav) .ruler{background:#e6e6ea}
+html[data-ui="light"] body:not(.hasnav) .tick{color:#6e6e76}
+html[data-ui="light"] body:not(.hasnav) .lane,html[data-ui="light"] body:not(.hasnav) .divider{border-color:#dcdce1}
+html[data-ui="light"] body:not(.hasnav) .divider{background:#e6e6ea}
+html[data-ui="light"] body:not(.hasnav) .divider .handle{background:#a9b6cc}
+html[data-ui="light"] body:not(.hasnav) .divider.drag .handle,html[data-ui="light"] body:not(.hasnav) .divider.on .handle{background:var(--grad-90)}
+html[data-ui="light"] body:not(.hasnav) .divider em{color:#2b7bd6}
+html[data-ui="light"] body:not(.hasnav) .tools,html[data-ui="light"] body:not(.hasnav) .tools.open{background:none}
+html[data-ui="light"] body:not(.hasnav) .tools.open{background:linear-gradient(to top,rgba(241,244,250,.9),rgba(241,244,250,0))}
+html[data-ui="light"] body:not(.hasnav) .bubble{background:#e6f1ff;color:#0b0b0d;box-shadow:none}
+html[data-ui="light"] body:not(.hasnav) .head,html[data-ui="light"] body:not(.hasnav) .head.hit{box-shadow:none}
+html[data-ui="light"] body:not(.hasnav) .head.hit .bubble{background:#dcf7e6;box-shadow:none}
+html[data-ui="light"] body:not(.hasnav) .scrim,html[data-ui="light"] body:not(.hasnav) .ps-scrim,html[data-ui="light"] body:not(.hasnav) .gep-overlay{background:rgba(30,40,70,.28)}
+/* glass buttons / panels */
+html[data-ui="light"] body:not(.hasnav) .gbtn,html[data-ui="light"] body:not(.hasnav) .tile-btn,html[data-ui="light"] body:not(.hasnav) .eye,html[data-ui="light"] body:not(.hasnav) .nbtn,
+html[data-ui="light"] body:not(.hasnav) .pp-k,html[data-ui="light"] body:not(.hasnav) .sec .lane .tab .eye,html[data-ui="light"] body:not(.hasnav) .tab .tw,html[data-ui="light"] body:not(.hasnav) .tab .d3b{
+ background-color:rgba(255,255,255,.82);background-image:var(--glass-bg);border:var(--glass-edge);color:#16181d;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.14),inset 0 1px 0 #fff}
+html[data-ui="light"] body:not(.hasnav) .gbtn:active,html[data-ui="light"] body:not(.hasnav) .nbtn:active,html[data-ui="light"] body:not(.hasnav) .eye:active,html[data-ui="light"] body:not(.hasnav) .tile-btn:active{background-color:#e8e8ec}
+html[data-ui="light"] body:not(.hasnav) .bbtn,html[data-ui="light"] body:not(.hasnav) .pp-k.on,html[data-ui="light"] body:not(.hasnav) .eye.sel,html[data-ui="light"] body:not(.hasnav) .tab .d3b.on,html[data-ui="light"] body:not(.hasnav) .gpill button.on{color:#fff;background-image:var(--grad);background-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-ui="light"] body:not(.hasnav) .glass,html[data-ui="light"] body:not(.hasnav) .gmenu,html[data-ui="light"] body:not(.hasnav) .gpill,html[data-ui="light"] body:not(.hasnav) .toast,
+html[data-ui="light"] body:not(.hasnav) .fmenu,html[data-ui="light"] body:not(.hasnav) .penfly,html[data-ui="light"] body:not(.hasnav) .lyrbar,html[data-ui="light"] body:not(.hasnav) .trk-bar,html[data-ui="light"] body:not(.hasnav) .t3-bar{
+ background-color:rgba(255,255,255,.62);background-image:var(--glass-bg);border:var(--glass-edge);box-shadow:var(--glass-sh);color:#0b0b0d;text-shadow:none}
+html[data-ui="light"] body:not(.hasnav) .gpill button,html[data-ui="light"] body:not(.hasnav) .gmenu button,html[data-ui="light"] body:not(.hasnav) .fmenu button{color:#16181d;text-shadow:none}
+html[data-ui="light"] body:not(.hasnav) .gpill button.on,html[data-ui="light"] body:not(.hasnav) .gmenu button.cur,html[data-ui="light"] body:not(.hasnav) .gmenu button.sure{color:#fff}
+html[data-ui="light"] body:not(.hasnav) .gmenu button.danger{color:#d92d20}
+html[data-ui="light"] body:not(.hasnav) .glass *,html[data-ui="light"] body:not(.hasnav) .gmenu *{text-shadow:none}
+/* white text/icons on glass -> dark */
+html[data-ui="light"] body:not(.hasnav) :is(.field input,.te-ta,.cpw-hex input,.mp-tabs button,.mp-l,.mp-sub,.pp-i,.plb,.exs,.fxb,.xc,.es-lab,.es-v,.xp-r.xr .xl,.xp-r.xr .xv,.xp-r .xl.wide,.d3f span,.d3p-r label,.d3p-r b,.cp-del,.fp-side>*,.fp-ga output,.fp-add svg,.sw.cust svg,.xs-c.cust svg,.shi,.set-icb,.gep-card,.gep-presets,.gep-btn,.gep-menu,.gep-rename,.gep-tab,.gep-ib,.gep-vals,.gep-mi,.t3k b,.t3m,.t3b button,.exm-r,.penfly button,.lyrbar .lb-b,.lyrbar .lb-s svg,.trk-bar button,.t3-bar button,.txbar .gbtn,.tfh,.tfh-ax,.tfh-m,.tfh-back,.tfh-kf,.ap-tr,.ap-trt,.ap-back,.ap-clr,.ap-pva button,.ap-fmc button,.pn-t,.pn-s,.bg-b,.bg-l){color:#16181d;text-shadow:none}
+html[data-ui="light"] body:not(.hasnav) :is(.mp-tabs button.on,.xc.on,.pp-k.on,.gep-tab.is-active,.gep-ib.on,.tfh-p.on,.tfh-m.on,.tfh-back,.pn-t.on,.pn-w.on,.bg-b.on,.pn-click.on,.ap-pva .ap-pvadd,.es-r.on .es-lab,.ps-c.on,.mp-pb.on,.ax.on){color:#fff}
+html[data-ui="light"] body:not(.hasnav) :is(.xp-r .xl,.xp-r .xv,.es-v,.xp-note,.mp-l){text-shadow:none}
+/* dark insets -> light insets */
+html[data-ui="light"] body:not(.hasnav) :is(.es-ruler,.xr-ruler,.es-v,.xp-r.xr .xv,.fxb,.cpw-hex,.tsl-tr,.exbar,.gep-tabs,.gep-tile.filled,.spd-v,.pn-pad,.tfh-p,.tfh-bar,.tfh-m,.tfh-menu,.tfh-bub .bb-bg,.mkp-c){background-color:rgba(0,0,0,.07);background-image:none;box-shadow:none}
+html[data-ui="light"] body:not(.hasnav) .rt,html[data-ui="light"] body:not(.hasnav) .dd,html[data-ui="light"] body:not(.hasnav) .create{background-color:rgba(0,0,0,.06);color:#16181d;border:1px solid rgba(0,0,0,.13)}
+html[data-ui="light"] body:not(.hasnav) .create.ready,html[data-ui="light"] body:not(.hasnav) .rt.sel{color:#fff;background-color:transparent;background-image:var(--grad)}
+/* effect panel + browser + add media page */
+html[data-ui="light"] body:not(.hasnav) .fxpg,html[data-ui="light"] body:not(.hasnav) .ap{background-color:rgba(241,244,250,.92);color:#0b0b0d}
+html[data-ui="light"] body:not(.hasnav) .ap-glow{display:none}
+html[data-ui="light"] body:not(.hasnav) .fxpg .pp-k,html[data-ui="light"] body:not(.hasnav) .fp-in{color:#0b0b0d}
+html[data-ui="light"] body:not(.hasnav) .fp-ttl{color:#0b0b0d}
+html[data-ui="light"] body:not(.hasnav) .fp-tabs .fp-tab{color:#16181d;background-color:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.14),inset 0 1px 0 #fff}
+html[data-ui="light"] body:not(.hasnav) .fp-tabs .fp-tab.on{color:#fff;background-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-ui="light"] body:not(.hasnav) .fp-tab em{color:#6e6e76}
+html[data-ui="light"] body:not(.hasnav) .fp-tab.on em{color:rgba(255,255,255,.85)}
+html[data-ui="light"] body:not(.hasnav) .ap-bar,html[data-ui="light"] body:not(.hasnav) .ap-pm,html[data-ui="light"] body:not(.hasnav) .ap-tabs{background-color:rgba(255,255,255,.7);color:#0b0b0d;box-shadow:0 8px 30px rgba(0,0,0,.16)}
+html[data-ui="light"] body:not(.hasnav) :is(.ap-top,.ap-ttl b,.ap-info b,.ap-pt b,.ap-ft b){color:#0b0b0d}
+html[data-ui="light"] body:not(.hasnav) .ap-tabs button{color:#6e6e76}
+html[data-ui="light"] body:not(.hasnav) .ap-tabs button.on{color:#fff}
+html[data-ui="light"] body:not(.hasnav) .ap-t{background:#e8e8ec;border-color:rgba(0,0,0,.12)}
+html[data-ui="light"] body:not(.hasnav) .ap-t.k-aud{background:linear-gradient(160deg,#dbe5f7,#c9d6ee 70%)}
+html[data-ui="light"] body:not(.hasnav) .ap-ph{background:linear-gradient(135deg,#dfe6f2,#cfd8e8)}
+html[data-ui="light"] body:not(.hasnav) .ap-t.k-mdl{background:linear-gradient(160deg,#dbe5f7,#c9d6ee 75%)}
+html[data-ui="light"] body:not(.hasnav) .ap-t.k-aud .ap-nm{color:#0b0b0d;text-shadow:none}
+html[data-ui="light"] body:not(.hasnav) .ap-t.on,html[data-ui="light"] body:not(.hasnav) .ap-f.has{box-shadow:0 0 0 .7rem var(--accent-c2)}
+html[data-ui="light"] body:not(.hasnav) .ap-pv,html[data-ui="light"] body:not(.hasnav) .ap-fm{background:rgba(236,241,249,.86);color:#0b0b0d}
+html[data-ui="light"] body:not(.hasnav) .ap-pvn small,html[data-ui="light"] body:not(.hasnav) .ap-pve{color:#6e6e76}
+html[data-ui="light"] body:not(.hasnav) .m3-b{color:#16181d;background-color:rgba(255,255,255,.82)}
+html[data-ui="light"] body:not(.hasnav) .m3-b.on{color:#fff;background-color:transparent}
+html[data-ui="light"] body:not(.hasnav) .ap-pva .ap-pvx{background-color:rgba(255,255,255,.8)}
+/* effect cards keep their own dark label bar; clips keep their colours */
+/* ---- NO GLOW in light mode (editor + everything) ---- */
+html[data-ui="light"] .tools .fab,html[data-ui="light"] .tools.open .fab{box-shadow:inset 0 0 3.4rem rgba(150,215,255,.5),inset 0 -1.2rem 2rem rgba(0,60,200,.4),inset 0 .5rem 1rem rgba(255,255,255,.55),0 .8rem 1.6rem rgba(20,60,160,.25)}
+html[data-ui="light"] :is(.rt.sel,.aud,.kfd,.sl.snap .sl-tick,.clip.ms,.es-r.on .es-ph,.es-ruler.drag .es-ph,.xp-r.xr.on .xr-ph,.xr-ruler.drag .xr-ph,.tfh-ph,.tfh-bar.drag .tfh-ph,.me-av,.me-avo.on,.me-gbtn,.np-logo,#ratios .rt.sel,#panel .create,.dmk::after,.dmk.snap::after,.clip .tgb,.tab .eye.tg::before,.tfh-m.on,#rpBtn,#rpBtn.on,#rpBtn.ok,#rpBtn.play,#rpc i,.trk-pt,.snapline,.head.hit .bubble){box-shadow:none}
+html[data-ui="light"] :is(.gep-curve,.gep-handle:hover,.shi.on,.kfd.ez,.eye.sel svg,.tab .d3b.on svg,.tint .spd-cv .kp.sel,#rpBtn .rp-ring .fg,.me-ban .ax-glow,.me-ban .ax-arc){filter:none}
+html[data-ui="light"] .spd-cv .kp.sel{filter:none}
+html[data-ui="light"] :is(.ap-glow,.me-ban .ax-glow){display:none}
+html[data-ui="light"] body:not(.hasnav) .lyrbar .lb-i img{filter:invert(1) hue-rotate(180deg) brightness(.7)}
+html[data-ui="light"] body:not(.hasnav) .lyrbar .lb-b:active{background:rgba(0,0,0,.1)}
+html[data-ui="light"] body:not(.hasnav) .ap{background:#f2f2f4}
+html[data-ui="light"] body:not(.hasnav) .ap-nf{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.25)}
+html[data-ui="light"] body:not(.hasnav) .ap-nft{color:#16181d}
+html[data-ui="light"] body:not(.hasnav) .ap-f.has,html[data-ui="light"] body:not(.hasnav) .ap-t.on{box-shadow:0 0 0 .7rem var(--accent-c2),0 1rem 2.4rem rgba(0,0,0,.2)}

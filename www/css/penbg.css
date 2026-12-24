@@ -1,0 +1,155 @@
+/* Apex Flow - Remove Background panel + Pen tool (trackpad panel, tool flyout, cursor overlay) */
+/* ---------- remove background ---------- */
+.bgp{padding-top:2.6rem;padding-bottom:3.2rem}
+.bgp .mp-h{margin-bottom:2rem}
+.bg-top{display:flex;align-items:center;gap:1.8rem;margin-bottom:1.6rem}
+.bg-b{flex:1;height:11rem;border-radius:3.4rem;font-size:3.8rem;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;gap:1.6rem;
+ background-color:var(--ib-bg);border:var(--ib-edge);box-shadow:var(--ib-sh);transition:background 90ms,transform 72ms}
+.bg-b:active{transform:scale(.95);background-color:rgba(255,255,255,.2)}
+.bg-b.on{background-image:var(--grad);background-color:transparent;box-shadow:var(--glow-soft),inset 0 1px 0 rgba(255,255,255,.3)}
+.bg-on i{width:4.4rem;height:4.4rem;border-radius:50%;border:.5rem solid rgba(255,255,255,.8);box-sizing:border-box;flex:none}
+.bg-on.on i{background:#fff}
+.bg-sw{flex:none;width:11rem;height:11rem;border-radius:50%;border:.6rem solid rgba(255,255,255,.85);box-shadow:0 .3rem 1rem rgba(0,0,0,.4);box-sizing:border-box}
+.bg-r{display:flex;align-items:center;gap:1.6rem;min-height:11.4rem}
+.bg-l{flex:none;width:21rem;font-size:3.7rem;font-weight:700;color:var(--text-dim);white-space:nowrap}
+.bg-v{flex:none;width:11rem;text-align:right;font-size:3.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bgp.off .bg-r,.bgp.off .bg-sw{opacity:.45}
+.bgs{--thw:9rem}
+.canvas.picking{box-shadow:inset 0 0 0 .6rem #ffd60a;cursor:crosshair}
+.bg-b#bgPick.on{background-image:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#1a1405}
+/* ---------- pen tool panel ---------- */
+.pnp{padding:2.2rem 2.6rem 2.8rem}
+.pn-h{display:flex;align-items:center;gap:1.4rem;margin-bottom:1.8rem}
+.pn-tools{flex:1;min-width:0;display:flex;gap:1rem;padding:.6rem;border-radius:4.2rem;background:var(--inset-bg);border:var(--inset-edge);box-shadow:var(--inset-sh)}
+.pn-t{flex:1;height:10.2rem;border-radius:3.6rem;display:grid;place-items:center;color:#cfd8e6;transition:background 110ms,color 110ms}
+.pn-t svg{width:6.4rem;height:6.4rem}
+.pn-t.on{background-image:var(--grad);color:#fff;box-shadow:var(--glow-soft),inset 0 1px 0 rgba(255,255,255,.25)}
+.pn-m{display:flex;gap:2rem;align-items:stretch}
+.pn-pad{position:relative;flex:1;min-width:0;height:44rem;border-radius:4rem;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;
+ background-color:rgba(8,12,20,.42);border:var(--inset-edge);box-shadow:var(--inset-sh),inset 0 0 6rem rgba(0,0,0,.28);
+ background-image:radial-gradient(circle,rgba(255,255,255,.17) .22rem,transparent .3rem);background-size:6.4rem 6.4rem;background-position:center}
+.pn-pad.on{box-shadow:var(--inset-sh),inset 0 0 0 .5rem rgba(var(--c1-rgb),.7),inset 0 0 6rem rgba(var(--c1-rgb),.18)}
+.pn-hint{position:absolute;left:0;right:0;top:42%;text-align:center;font-size:4.6rem;font-weight:800;color:rgba(255,255,255,.2);pointer-events:none}
+.pn-hint2{position:absolute;left:0;right:0;top:56%;text-align:center;font-size:2.9rem;font-weight:600;color:rgba(255,255,255,.28);pointer-events:none;padding:0 3rem}
+.pn-side{flex:none;width:27rem;display:flex;flex-direction:column;gap:2rem}
+.pn-click{flex:1;border-radius:4rem;display:grid;place-items:center;color:#fff;touch-action:none;
+ background-color:var(--ib-bg);border:var(--ib-edge);box-shadow:var(--ib-sh);transition:transform 72ms,background 90ms}
+.pn-click svg{width:13rem;height:13rem}
+.pn-click.on{transform:scale(.95);background-image:var(--grad);background-color:transparent;box-shadow:var(--glow-soft),inset 0 1px 0 rgba(255,255,255,.3)}
+.pn-s2{flex:none;display:flex;gap:1.6rem}
+.pn-s{flex:1;height:11rem;border-radius:3.4rem;display:grid;place-items:center;font-size:3.5rem;font-weight:800;color:#fff;background-color:var(--ib-bg);border:var(--ib-edge);box-shadow:var(--ib-sh)}
+.pn-s svg{width:5.8rem;height:5.8rem}
+.pn-s:active{background-color:rgba(255,255,255,.22);transform:scale(.94)}
+.pn-st{display:grid;grid-template-columns:repeat(8,1fr);gap:1rem;margin-top:2rem}
+.pn-sw{width:10.4rem;height:10.4rem;justify-self:center;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden}
+.pn-sw i{display:block;width:6rem;height:6rem;border-radius:50%;border:.45rem solid rgba(255,255,255,.78);box-shadow:0 .3rem 1rem rgba(0,0,0,.35)}
+.pn-sw.on{background-color:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .5rem var(--accent-c1)}
+.pn-sw.cust{background-image:conic-gradient(#ff453a,#ffd60a,#30d158,#64d2ff,#bf5af2,#ff453a);background-clip:content-box;padding:0;color:#fff;background-clip:border-box}
+.pn-sw.cust svg{width:5rem;height:5rem;filter:drop-shadow(0 .2rem .6rem rgba(0,0,0,.5))}
+.pn-sw.cust input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.pn-sw.cust.on{box-shadow:inset 0 0 0 .5rem var(--accent-c1)}
+.pn-st2{display:grid;grid-template-columns:repeat(4,1fr) 1.5fr;gap:1.2rem;margin-top:1.4rem}
+.pn-w{height:9.6rem;border-radius:3.2rem;display:grid;place-items:center;background-color:var(--ib-bg);border:var(--ib-edge);box-shadow:var(--ib-sh);color:#fff}
+.pn-w i{display:block;width:var(--d);height:var(--d);border-radius:50%;background:#fff;max-width:7rem;max-height:7rem}
+.pn-w b{font-size:3.6rem;font-weight:800}
+.pn-w.on{background-image:var(--grad);background-color:transparent;box-shadow:var(--glow-soft),inset 0 1px 0 rgba(255,255,255,.3)}
+.pn-w:active{transform:scale(.95)}
+/* cursor overlay on the preview */
+.pn-shield{position:absolute;inset:0;z-index:9;display:none;touch-action:none}
+.pn-ov{position:absolute;inset:0;width:100%;height:100%;z-index:11;display:none;pointer-events:none;overflow:visible}
+.canvas.penning .pn-shield,.canvas.penning .pn-ov{display:block}
+/* hold the Vector button: tool flyout */
+.penfly{position:absolute;z-index:70;width:74rem;padding:1.2rem;border-radius:3.4rem;display:none;color:#fff;
+ background-color:rgba(22,28,40,.50);background-image:var(--glass-bg);-webkit-backdrop-filter:blur(28px) saturate(160%) brightness(1.04);backdrop-filter:blur(28px) saturate(160%) brightness(1.04);
+ border:var(--glass-edge);box-shadow:var(--glass-sh);text-shadow:0 1px 2px rgba(0,0,0,.30)}
+.penfly.on{display:block;animation:glassPop 90ms ease}
+.penfly button{display:flex;align-items:center;gap:2rem;width:100%;height:12.4rem;padding:0 3rem 0 2rem;border-radius:2.4rem;text-align:left;font-size:4.5rem;font-weight:600;color:#f1f3f7}
+.penfly button svg{flex:none;width:7.2rem;height:7.2rem}
+.penfly button span{flex:1;white-space:nowrap}
+.penfly button em{flex:none;font-style:normal;color:#b6bcc8;font-weight:600}
+.penfly button .pf-dot{flex:none;width:2.2rem;height:2.2rem;border-radius:.4rem;background:transparent}
+.penfly button.cur .pf-dot{background:#fff}
+.penfly button.hi{background:rgba(255,255,255,.12)}
+.penfly button:active{background:rgba(255,255,255,.16)}
+/* motion path (position keyframes) overlay + toggle button in the pen panel */
+.mp-ov{position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;overflow:visible}
+.pn-mpb{flex:none}
+.pn-mpb svg{width:5rem;height:5rem}
+
+/* ===== Pen HUD (notched dark-tint sheet, same shell / animation as the transform panel in tfhud.css) ===== */
+#pnh.tfh{height:calc(82rem + env(safe-area-inset-bottom,0px))}
+#pnh .tfh-ln{height:82rem}
+:is(#pnh,#fxh) .tfh-ob{top:5rem}
+:is(#pnh,#fxh) .tfh-ob svg{width:10rem;height:10rem;margin:-5rem 0 0 -5rem}
+:is(#pnh,#fxh) .tfh-ob.pop svg{animation:pnPop .34s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pnPop{0%{transform:scale(.55) rotate(-28deg);opacity:.25}60%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+/* everything on the sheet is inert until the panel is on */
+#pnh .pn-pad,#pnh .pnh-side,#pnh .pnh-mp,#pnh .pnh-wheel{pointer-events:none}
+#pnh.on .pn-pad,#pnh.on .pnh-side,#pnh.on .pnh-mp,#pnh.on .pnh-wheel{pointer-events:auto}
+/* colour wheel (right switch) - its ring shows the current colour */
+#pnh .pnh-wheel{position:absolute;top:9.8rem;right:5.4rem;width:13.7rem;height:13.7rem;border-radius:50%;display:grid;place-items:center;color:#fff;overflow:hidden;box-sizing:border-box;
+ background-image:conic-gradient(#ff453a,#ffd60a,#30d158,#64d2ff,#bf5af2,#ff453a);border:.5rem solid rgba(10,14,22,.9);box-shadow:0 0 0 .4rem var(--pc,#fff);
+ transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+#pnh .pnh-wheel:active{transform:scale(.94)}
+#pnh .pnh-wheel svg{width:6rem;height:6rem;filter:drop-shadow(0 .2rem .6rem rgba(0,0,0,.5))}
+#pnh .pnh-wheel input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+/* motion path switch (only when the layer has one) */
+#pnh .pnh-mp{position:absolute;left:65.5rem;top:10.9rem;width:11.5rem;height:11.5rem;border-radius:50%;display:grid;place-items:center;color:var(--tf-fg);background:var(--tf-chip);transition:background-color .18s,transform .2s}
+#pnh .pnh-mp svg{width:5.6rem;height:5.6rem}
+#pnh .pnh-mp.on{background-image:var(--grad);color:#fff;box-shadow:var(--glow-soft)}
+#pnh .pnh-mp:active{transform:scale(.94)}
+/* trackpad */
+#pnh .pn-pad{position:absolute;left:1.4rem;top:27.6rem;width:66.6rem;height:51rem;flex:none;border-radius:3.6rem}
+/* right column: Close / Undo, Fill, 4 sizes */
+#pnh .pnh-side{position:absolute;left:70.8rem;top:27.6rem;width:26.6rem;height:51rem;display:grid;grid-template-rows:12.3rem 11.4rem 1fr;row-gap:2.4rem}
+#pnh .pnh-ab{display:flex;gap:1.5rem}
+#pnh .pnh-ab .pn-s{height:100%;border-radius:3rem;font-size:3.9rem}
+#pnh .pn-fill{height:100%;width:100%;border-radius:3rem}
+#pnh .pn-fill b{font-size:4.2rem}
+#pnh .pnh-sz{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2rem 1.5rem;min-height:0}
+#pnh .pnh-sz .pn-w{height:auto;border-radius:2.6rem}
+/* tool fan around the orb: same wedges + sweep-open animation as the Tool tab fan (fan.css) */
+:is(#pnh,#fxh) .pnh-fan{position:absolute;left:50%;top:14.5rem;width:0;height:0;z-index:2;pointer-events:none}
+:is(#pnh,#fxh) .pfw{position:absolute;display:block;margin:0;padding:0;border:0;border-radius:0;color:#e8edf7;
+ background-color:var(--pf-bg,rgba(76,91,112,.9));background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+ -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;will-change:transform,opacity;
+ transform:rotate(var(--d,0deg)) scale(.5);opacity:0;visibility:hidden;pointer-events:none;
+ transition:transform 190ms cubic-bezier(.5,0,.9,.4) calc((var(--n,5) - 1 - var(--i,0)) * 14ms),
+            opacity 150ms ease calc((var(--n,5) - 1 - var(--i,0)) * 14ms),
+            visibility 0s linear calc(210ms + (var(--n,5) - 1 - var(--i,0)) * 14ms)}
+:is(#pnh,#fxh) .pfw:active{background-color:rgba(100,118,145,.95)}
+:is(#pnh,#fxh) .pfw.on{background-color:transparent;background-image:var(--grad)}
+:is(#pnh,#fxh) .pfw .fw{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:rgba(255,255,255,.2);stroke-width:2}
+:is(#pnh,#fxh) .pfw>svg:not(.fw){position:absolute;pointer-events:none;transform:rotate(calc(var(--d,0deg) * -1));transition:transform 190ms cubic-bezier(.5,0,.9,.4)}
+:is(#pnh,#fxh).on.fanon .pfw{transform:none;opacity:1;visibility:visible;pointer-events:auto;
+ transition:transform 540ms cubic-bezier(.17,.95,.27,1.07) calc(var(--i,0) * 26ms),opacity 220ms ease calc(var(--i,0) * 26ms),visibility 0s}
+:is(#pnh,#fxh).on.fanon .pfw>svg:not(.fw){transform:none;transition:transform 540ms cubic-bezier(.17,.95,.27,1.07) calc(var(--i,0) * 26ms)}
+@media (prefers-reduced-motion:reduce){:is(#pnh,#fxh) .pfw,:is(#pnh,#fxh) .pfw>svg:not(.fw){transition-duration:1ms!important;transition-delay:0s!important}}
+/* opening the pen HUD tucks the layer glass bar away (like the transform panel) */
+#editor.pnh-on .lyrbar,#editor.pnh-on .lyrbar.on{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,2.6rem) scale(.9);
+ transition:opacity 200ms ease,transform 300ms cubic-bezier(.4,0,.6,1),visibility 0s linear 300ms}
+/* light mode */
+html[data-ui="light"] body :is(#pnh,#fxh) .pfw{--pf-bg:rgba(236,239,245,.96);color:#101114}
+html[data-ui="light"] body :is(#pnh,#fxh) .pfw.on{color:#fff}
+html[data-ui="light"] body :is(#pnh,#fxh) .pfw .fw{stroke:rgba(0,0,0,.12)}
+
+/* ===== Pen HUD: dark tint glass (same recipe as the Tool tab fan wedges / the sheet chips) ===== */
+:is(#pnh,#fxh) .pfw{background-color:rgba(14,19,32,.46);background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03));color:#fff}
+:is(#pnh,#fxh) .pfw:active,:is(#pnh,#fxh) .pfw.hi{background-color:rgba(70,90,125,.55)}
+:is(#pnh,#fxh) .pfw.on{background-color:transparent;background-image:var(--grad)}
+#pnh .pn-s,#pnh .pn-w{
+ background-color:rgba(14,19,32,.46);background-image:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.025));
+ border:.15rem solid rgba(255,255,255,.14);box-shadow:inset 0 .1rem 0 rgba(255,255,255,.1),0 .4rem 1.4rem rgba(0,0,0,.28);color:#fff;
+ -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+ transition:transform .16s cubic-bezier(.2,.9,.3,1),background-color .18s,box-shadow .18s}
+#pnh .pn-s:active,#pnh .pn-w:active{transform:scale(.95);background-color:rgba(70,90,125,.55)}
+#pnh .pn-w.on{background-color:transparent;background-image:var(--grad);border-color:rgba(255,255,255,.28);box-shadow:var(--glow-soft)}
+#pnh .pn-w i{background:#fff}
+#pnh .pn-pad{background-color:rgba(8,12,20,.5);border:.15rem solid rgba(255,255,255,.12);box-shadow:inset 0 .1rem 0 rgba(255,255,255,.06)}
+html[data-ui="light"] body :is(#pnh,#fxh) .pfw{background-color:rgba(236,239,245,.9);background-image:none;color:#101114}
+html[data-ui="light"] body :is(#pnh,#fxh) .pfw.on{background-image:var(--grad);color:#fff}
+html[data-ui="light"] body #pnh .pn-s,html[data-ui="light"] body #pnh .pn-w{background-color:rgba(0,0,0,.07);background-image:none;color:#101114;border-color:rgba(0,0,0,.1)}
+html[data-ui="light"] body #pnh .pn-w.on{background-image:var(--grad);color:#fff}
+html[data-ui="light"] body #pnh .pn-w i{background:#101114}
+html[data-ui="light"] body #pnh .pn-w.on i{background:#fff}

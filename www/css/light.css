@@ -1,0 +1,59 @@
+/* Light UI (Dark mode OFF): everything except the editor screen. Applies only while the editor is closed (body.hasnav). */
+html[data-ui="light"] body.hasnav{color-scheme:light;--bg:#f2f2f4;--bar:#ffffff;--lane:#ececef;--line:#e1e1e5;--text:#0b0b0d;--text-dim:#6e6e76;--tile:#ffffff;
+ --glass-bg:linear-gradient(180deg,rgba(255,255,255,.94),rgba(246,249,253,.86));--glass-edge:1px solid rgba(0,0,0,.10);
+ --glass-sh:0 8px 30px rgba(0,0,0,.13),inset 0 1px 0 #fff;--glass-blur:blur(24px) saturate(140%);
+ --ib-bg:#ffffff;--ib-edge:1px solid rgba(0,0,0,.12);--ib-sh:0 2px 8px rgba(0,0,0,.10);
+ --inset-bg:rgba(0,0,0,.05);--inset-edge:1px solid rgba(0,0,0,.13);--inset-sh:none;--tile-bg:rgba(0,0,0,.05)}
+html[data-ui="light"] body.hasnav .glass,html[data-ui="light"] body.hasnav .gpill,html[data-ui="light"] body.hasnav .gmenu,html[data-ui="light"] body.hasnav .toast{color:#0b0b0d;text-shadow:none}
+html[data-ui="light"] body.hasnav .gbtn,html[data-ui="light"] body.hasnav .tile-btn,html[data-ui="light"] body.hasnav .pp-k{color:#16181d;text-shadow:none;box-shadow:var(--ib-sh)}
+html[data-ui="light"] body.hasnav .gbtn:active,html[data-ui="light"] body.hasnav .tile-btn:active{background-color:#ececef}
+html[data-ui="light"] body.hasnav .logo{color:#0b0b0d}
+html[data-ui="light"] body.hasnav .home-actions .gtpl{color:#0b0b0d}
+html[data-ui="light"] body.hasnav .home-actions .gtpl svg{color:#16181d}
+html[data-ui="light"] body.hasnav .card{background-color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.12)}
+html[data-ui="light"] body.hasnav .card .cinfo{background:none;border:0}
+html[data-ui="light"] body.hasnav .card .cname{text-shadow:none;color:#0b0b0d}
+html[data-ui="light"] body.hasnav .card .cdots{color:#6e6e76}
+html[data-ui="light"] body.hasnav .scrim{background:rgba(30,40,70,.28)}
+html[data-ui="light"] body.hasnav .field{border-color:rgba(0,0,0,.2)}
+html[data-ui="light"] body.hasnav .field legend,html[data-ui="light"] body.hasnav .prow>span{text-shadow:none}
+html[data-ui="light"] body.hasnav .field input{color:#0b0b0d}
+html[data-ui="light"] body.hasnav .rt{border:1px solid rgba(0,0,0,.14);color:#0b0b0d;box-shadow:none}
+html[data-ui="light"] body.hasnav .rt .ico b{border-color:rgba(0,0,0,.55);background:rgba(0,0,0,.06)}
+html[data-ui="light"] body.hasnav .rt.sel{color:#fff;border-color:rgba(255,255,255,.45)}
+html[data-ui="light"] body.hasnav .rt.sel .ico b{border-color:#fff;background:rgba(255,255,255,.25)}
+html[data-ui="light"] body.hasnav .create{color:rgba(13,20,36,.55)}
+html[data-ui="light"] body.hasnav .create.ready{color:#fff}
+html[data-ui="light"] body.hasnav .gmenu button{text-shadow:none}
+html[data-ui="light"] body.hasnav .gmenu button.cur{color:#fff}
+html[data-ui="light"] body.hasnav .gmenu button.danger{color:#d92d20}
+html[data-ui="light"] body.hasnav .gmenu button.sure{color:#fff}
+html[data-ui="light"] body.hasnav .ps-sw2{background-color:rgba(0,0,0,.16);border-color:rgba(0,0,0,.14)}
+html[data-ui="light"] body.hasnav .ps-sw2::after{box-shadow:0 1px 4px rgba(0,0,0,.3)}
+html[data-ui="light"] body.hasnav .set-tg{border-top-color:rgba(0,0,0,.10)}
+/* Me / Assets / nav */
+html[data-ui="light"] body.hasnav .me-card{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 6px 22px rgba(0,0,0,.08)}
+html[data-ui="light"] body.hasnav .me-row+.me-row::before{background:rgba(0,0,0,.09)}
+html[data-ui="light"] body.hasnav .me-row:active{background:rgba(0,0,0,.04)}
+html[data-ui="light"] body.hasnav .me-ic{background:rgba(0,0,0,.06);color:#16181d}
+html[data-ui="light"] body.hasnav .me-prem .me-ic{background:rgba(255,190,40,.16)}
+html[data-ui="light"] body.hasnav .me-ch{color:#8a97b0}
+html[data-ui="light"] body.hasnav .me-lb small,html[data-ui="light"] body.hasnav .me-mail{color:#2b7bd6}
+html[data-ui="light"] body.hasnav .me-st .r em,html[data-ui="light"] body.hasnav .me-empty{color:#7a88a3}
+html[data-ui="light"] body.hasnav .me-bar{background:rgba(0,0,0,.12)}
+html[data-ui="light"] body.hasnav .me-ban{background:radial-gradient(90% 140% at 12% 50%,rgba(var(--glow-rgb),.34),transparent 70%),#07142e;border-color:rgba(0,0,0,.12);color:#fff}
+html[data-ui="light"] body.hasnav .me-ban h3{color:#fff}
+html[data-ui="light"] body.hasnav .me-ban p{color:#b6c3e6}
+html[data-ui="light"] body.hasnav .ps-sw2.on{background-color:transparent;background-image:var(--grad)}
+html[data-ui="light"] body.hasnav .glass *,html[data-ui="light"] body.hasnav .dd,html[data-ui="light"] body.hasnav .dd *{text-shadow:none}
+/* floating pill nav + recent project rows + profile bits in the light UI */
+html[data-ui="light"] body.hasnav .bn-pill{background-color:rgba(255,255,255,.74);border:1px solid rgba(0,0,0,.10);box-shadow:0 10px 34px rgba(0,0,0,.20),inset 0 1px 0 #fff}
+html[data-ui="light"] body.hasnav .bn-pill button{color:#6c7b97}
+html[data-ui="light"] body.hasnav .bn-pill button.on{color:#fff}
+html[data-ui="light"] body.hasnav .card{border:1px solid rgba(0,0,0,.08)}
+html[data-ui="light"] body.hasnav .card .cmeta{color:#6c7b97}
+html[data-ui="light"] body.hasnav .card .cdots{color:#7a88a3}
+html[data-ui="light"] body.hasnav .me-card{-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-ui="light"] body.hasnav .me-gbtn{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.12)}
+html[data-ui="light"] body.hasnav .me-avo.add>span{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.30);color:#16181d}
+html[data-ui="light"] body.hasnav .me-row.danger .me-lb,html[data-ui="light"] body.hasnav .me-row.danger .me-ic{color:#d92d20}

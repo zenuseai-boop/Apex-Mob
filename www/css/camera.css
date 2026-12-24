@@ -1,0 +1,22 @@
+/* Apex Pro - Camera layer: timeline clip + Camera Options glass panel + 3D Workspace camera button */
+.clip.cam{--hc:#17c9b0;justify-content:center;font-size:4.2rem;padding:0 2rem;border-radius:3.4rem;border:.5rem solid;background:#0f5a5c;border-color:#7ff0dc}
+.gmenu.camp{width:94rem;padding:1.2rem 1.4rem 1.6rem;border-radius:4rem}
+.gmenu.camp.on{display:block}
+.camp .d3p-h svg{color:#7ff0dc}
+.camp-b{max-height:min(150rem,62vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.camp-r{display:flex;align-items:center;gap:2rem;min-height:11rem;padding:0 1.6rem;border-top:1px solid rgba(255,255,255,.08)}
+.camp-r label{flex:0 0 24rem;font-size:3.8rem;font-weight:600;color:#e9eef5}
+.camp-r .sl{flex:1;--thw:7.6rem}
+.camp-r b{flex:0 0 17rem;text-align:right;font-size:3.8rem;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.camp-r .pp-k{flex:none;width:7.2rem;height:7.2rem;padding:0}
+.camp-r .pp-k svg{width:3.8rem;height:3.8rem}
+.camp-r .camp-sp{flex:none;width:7.2rem}
+.camp-g{padding:1.6rem 1.6rem .6rem;font-size:3.2rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-soft)}
+.camp-act{display:flex;gap:1.4rem;padding:1.6rem 1.6rem .4rem}
+.camp-act button{flex:1;padding:2rem 1rem;font-size:3.4rem;font-weight:700;border-radius:2.6rem;background:rgba(255,255,255,.1);color:#fff}
+.camp-act button:active{background:rgba(255,255,255,.2)}
+.camp.dragging{opacity:.92}
+.gmenu.camp{left:3.6rem;right:3.6rem;bottom:3.4rem;top:auto!important;width:auto;padding:1.6rem 2rem 1.8rem;border-radius:5rem;z-index:95}
+html[data-ui="light"] .camp-r label,html[data-ui="light"] .camp-r b{color:#101114}
+html[data-ui="light"] .camp-act button{background:rgba(0,0,0,.07);color:#101114}
+html[data-ui="light"] .camp-r{border-top-color:rgba(0,0,0,.09)}

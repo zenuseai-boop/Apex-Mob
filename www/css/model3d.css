@@ -1,0 +1,15 @@
+/* ===== model3d.css - 3D models inside Assets folders: tile look + orbit preview ===== */
+.ap-t.k-mdl{background:linear-gradient(160deg,#2a3552,#10162a 75%)}
+.ap-t.k-mdl .ap-nt{display:none}
+.ap-t.k-mdl>.ap-ph~.ap-nt{display:block;top:22%;width:12rem;height:12rem}
+.ap-t.k-mdl .ap-n{display:none}
+.ap-t.k-mdl .ap-nm{opacity:1;padding:4rem 1.8rem 1.5rem;right:12rem}
+.ap-t.k-mdl>img{object-fit:contain}
+.ap-pvb.m3{position:relative;display:block;align-self:stretch;width:100%}
+.m3-cv{display:block;width:100%;height:100%;border-radius:5rem;touch-action:none;-webkit-user-select:none;user-select:none;
+ background:radial-gradient(120% 90% at 50% 18%,#34436b 0%,#1a2240 55%,#0c1124 100%);box-shadow:0 2rem 6rem rgba(0,0,0,.55),inset 0 0 0 .25rem rgba(255,255,255,.10)}
+.m3-bar{position:absolute;left:0;right:0;bottom:2.6rem;display:flex;justify-content:center;gap:2rem;pointer-events:none}
+.m3-b{pointer-events:auto;height:8.6rem;padding:0 5rem;border-radius:5rem;font-size:3.4rem;font-weight:800;color:#e6edf7;
+ background-color:rgba(14,19,32,.55);background-image:var(--glass-bg);border:var(--glass-edge);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);transition:transform .12s}
+.m3-b:active{transform:scale(.95)}
+.m3-b.on{color:#fff;background-color:transparent;background-image:var(--grad);border-color:rgba(255,255,255,.45);box-shadow:var(--glow-soft),inset 0 1px 0 rgba(255,255,255,.28)}

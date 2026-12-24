@@ -1,0 +1,74 @@
+/* ===== fxhud.css - Border & Shadow in the notched dark-tint sheet (shell, orb flight, slider, tabs come from tfhud.css; fan wedges from penbg.css) ===== */
+#fxh.tfh{height:calc(76rem + env(safe-area-inset-bottom,0px))}
+#fxh .tfh-ln{height:76rem}
+#fxh .tfh-ob.pop svg{animation:fxPop .34s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fxPop{0%{transform:scale(.55) rotate(-28deg);opacity:.25}60%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+
+/* everything that moves when the page changes sits in one layer */
+#fxh .fxh-main{position:absolute;inset:0;pointer-events:none;transition:opacity .15s ease,transform .24s cubic-bezier(.2,.9,.3,1)}
+#fxh .fxh-main.swap{opacity:0;transform:translateX(var(--sx,0))}
+#fxh .fxh-main.swap *{pointer-events:none!important}
+
+/* title + on/off switch */
+#fxh .fxh-ttl{position:absolute;left:4.8rem;top:26.9rem;height:7.4rem;display:flex;align-items:center;font-size:5.2rem;font-weight:800;letter-spacing:-.01em;color:var(--tf-fg);white-space:nowrap}
+#fxh .fxh-tg{position:absolute;right:3.5rem;top:26.8rem;width:13.2rem;height:7.6rem;border:0;border-radius:3.8rem;background:var(--tf-chip-on);pointer-events:none;touch-action:manipulation;
+ transition:background-color .22s ease,box-shadow .22s ease}
+#fxh .fxh-tg::after{content:"";position:absolute;left:.8rem;top:.8rem;width:6rem;height:6rem;border-radius:50%;background:#fff;box-shadow:0 .3rem .9rem rgba(0,0,0,.35);
+ transition:transform .3s cubic-bezier(.3,1.25,.4,1)}
+#fxh .fxh-tg.on{background-color:transparent;background-image:var(--grad);box-shadow:inset 0 0 0 .1rem rgba(255,255,255,.35),var(--glow-soft)}
+#fxh .fxh-tg.on::after{transform:translateX(5.6rem)}
+#fxh.on .fxh-tg{pointer-events:auto}
+#fxh .fxh-tg:active::after{width:7rem}
+#fxh .fxh-tg.on:active::after{transform:translateX(4.6rem)}
+
+/* slider block, shifted down compared with the transform panel (the title row sits above it) */
+#fxh .tfh-rl{top:32rem}
+#fxh .tfh-val{top:31.3rem}
+#fxh .tfh-ph{top:38.2rem}
+#fxh .tfh-hit{top:28.4rem;height:21.2rem}
+#fxh .tfh-tabs{top:63.25rem}
+#fxh .tfh-t{padding:0 1.7rem;font-size:3.9rem}
+#fxh .tfh-rl,#fxh .tfh-ph,#fxh .tfh-val,#fxh .fxh-sws{transition:opacity .2s ease}
+#fxh.off .tfh-rl,#fxh.off .tfh-ph,#fxh.off .tfh-val,#fxh.off .fxh-sws{opacity:.36}
+#fxh.off .tfh-hit,#fxh.off .tfh-val,#fxh.off .fxh-sws{pointer-events:none!important}
+
+/* colour swatches */
+#fxh .fxh-sws{position:absolute;left:2.4rem;right:2.4rem;top:49.8rem;height:11rem;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#fxh.on .fxh-sws{pointer-events:auto}
+#fxh .fxh-sp{height:11rem;padding:0 1rem;border-radius:2.4rem;display:flex;align-items:center;gap:1.4rem;background:rgba(10,16,30,.5)}
+#fxh .fxh-c{flex:none;position:relative;width:9rem;height:9rem;border-radius:50%;border:.35rem solid rgba(255,255,255,.2);box-shadow:0 .2rem .8rem rgba(0,0,0,.3);
+ display:grid;place-items:center;overflow:hidden;padding:0;transition:transform .18s cubic-bezier(.2,.9,.3,1),box-shadow .18s}
+#fxh .fxh-c:active{transform:scale(.92)}
+#fxh .fxh-c.on{border-color:#fff;box-shadow:0 0 0 .45rem var(--accent-c1,#0a84ff)}
+#fxh .fxh-c.cust{background-image:conic-gradient(#ff453a,#ffd60a,#30d158,#64d2ff,#bf5af2,#ff453a);border-color:rgba(255,255,255,.7)}
+#fxh .fxh-c.cust.on{border-color:#fff;box-shadow:0 0 0 .45rem var(--accent-c1,#0a84ff)}
+#fxh .fxh-c.cust svg{width:50%;height:50%;color:#fff;filter:drop-shadow(0 .2rem .5rem rgba(0,0,0,.5))}
+#fxh .fxh-c input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+
+/* three-dots switch + its menu */
+#fxh .fxh-more svg{width:6.4rem;height:6.4rem}
+#fxh .fxh-pop{position:absolute;right:3.3rem;bottom:calc(73.7rem + env(safe-area-inset-bottom,0px));width:38.7rem;padding:2.4rem 2.6rem;border-radius:5.2rem;display:flex;flex-direction:column;gap:1.4rem;z-index:4;
+ background-color:var(--tf-menu);background-image:var(--glass-bg);border:.2rem solid var(--tf-ring);
+ -webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.4);
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(2.4rem) scale(.78);transform-origin:92% 100%;
+ transition:opacity .16s ease,transform .24s cubic-bezier(.4,0,.6,1),visibility 0s linear .24s}
+#fxh .fxh-pop.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .2s ease,transform .42s cubic-bezier(.2,1.1,.3,1),visibility 0s}
+#fxh .fxh-pop button{height:7.9rem;border-radius:4rem;border:.2rem solid var(--tf-ring);background:transparent;color:var(--tf-fg);font-size:4rem;font-weight:700;
+ transition:transform .15s cubic-bezier(.2,.9,.3,1),background-color .15s}
+#fxh .fxh-pop button:active{transform:scale(.96);background:var(--tf-chip)}
+#fxh .fxh-pop button.on{border-color:transparent;background-image:var(--grad);color:#fff;box-shadow:var(--glow-soft)}
+#fxh .fxh-pop button.rs{height:6.4rem;border-color:transparent;background:var(--tf-chip);font-size:3.3rem;font-weight:600;opacity:.9}
+
+/* page fan: curved labels */
+#fxh .pfw .fw text{fill:#fff;stroke:none;font-weight:800;font-family:inherit;letter-spacing:.02em}
+#fxh.on.fanon .pfw.dis{opacity:.45}
+
+/* opening tucks the layer glass bar away (like the transform panel) */
+#editor.fxh-on .lyrbar,#editor.fxh-on .lyrbar.on{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,2.6rem) scale(.9);
+ transition:opacity 200ms ease,transform 300ms cubic-bezier(.4,0,.6,1),visibility 0s linear 300ms}
+
+/* light mode */
+html[data-ui="light"] body #fxh .pfw .fw text{fill:#101114}
+html[data-ui="light"] body #fxh .pfw.on .fw text{fill:#fff}
+html[data-ui="light"] body #fxh .fxh-sp{background:rgba(0,0,0,.06)}

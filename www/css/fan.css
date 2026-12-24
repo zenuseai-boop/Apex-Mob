@@ -1,0 +1,154 @@
+/* Apex - fan (radial) tool tab, see js/fan.js
+   - the long horizontal pill becomes a ring of wedge buttons around the blue switch
+   - dark tint glass wedges, they sweep open like a hand fan
+   - "Object" wedge opens a second, outer fan: Null / Adjustment layer / Camera / Empty group
+   ids are used on purpose: they must beat the old pill / dock rules */
+
+/* containers: zero-size anchors sitting exactly on the blue switch */
+#tools #toolPill,#tools #toolSub{position:absolute!important;left:var(--fcx,0px)!important;top:var(--fcy,0px)!important;
+  width:0!important;height:0!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;
+  background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  overflow:visible!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;
+  display:block!important;flex:none!important;pointer-events:none!important;z-index:1}
+#tools #toolSub{z-index:1}
+
+/* dark halo ring behind the switch (like the reference) */
+#tools #toolPill::before{content:"";position:absolute;width:14.8rem;height:14.8rem;left:-7.4rem;top:-7.4rem;border-radius:50%;
+  background:rgba(8,12,20,.74);box-shadow:inset 0 0 0 .15rem rgba(255,255,255,.07);pointer-events:none;
+  opacity:0;transform:scale(.55);transition:opacity 150ms ease,transform 320ms cubic-bezier(.2,.9,.3,1.1)}
+#tools.open #toolPill::before{opacity:1;transform:none}
+#tools.mv #toolPill::before{opacity:0;transform:scale(.55)}
+
+/* wedge buttons (shape = clip-path set by js) */
+#tools #toolPill .fanb,#tools #toolSub .fanb{position:absolute!important;display:block!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;text-shadow:none!important;
+  background-color:rgba(14,19,32,.46)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(170%)!important;backdrop-filter:blur(26px) saturate(170%)!important;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  flex:none!important;scroll-snap-align:none!important;will-change:transform,opacity}
+#tools #toolPill .fanb:active,#tools #toolSub .fanb:active{background-color:rgba(70,90,125,.55)!important}
+#tools #toolPill .fanb.on,#tools.subon #toolPill .fanb[data-a="obj"]{background-color:transparent!important;background-image:var(--grad)!important}
+
+/* wedge outline (thin glass edge) */
+#tools .fanb .fw{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;
+  stroke:rgba(255,255,255,.17);stroke-width:2}
+/* icon sits on the middle of the wedge, always upright */
+#tools .fanb>svg:not(.fw){position:absolute;width:3.9rem;height:3.9rem;pointer-events:none;
+  transform:rotate(calc(var(--d,0deg) * -1))}
+
+/* ---- closed (default) : every wedge folded onto the first one, shrunk, invisible ---- */
+#tools #toolPill .fanb,#tools #toolSub .fanb{transform:rotate(var(--d,0deg)) scale(.5);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform 190ms cubic-bezier(.5,0,.9,.4) calc((var(--n,7) - 1 - var(--i,0)) * 14ms),
+             opacity 150ms ease calc((var(--n,7) - 1 - var(--i,0)) * 14ms),
+             visibility 0s linear calc(210ms + (var(--n,7) - 1 - var(--i,0)) * 14ms)}
+
+/* ---- open : fan sweeps out, one wedge after the other ---- */
+#tools.open #toolPill .fanb,#tools.open.subon #toolSub .fanb{transform:none;opacity:1;visibility:visible;pointer-events:auto;
+  transition:transform 540ms cubic-bezier(.17,.95,.27,1.07) calc(var(--i,0) * 26ms),
+             opacity 220ms ease calc(var(--i,0) * 26ms),visibility 0s}
+#tools.open #toolPill .fanb>svg:not(.fw),#tools.open.subon #toolSub .fanb>svg:not(.fw){transform:none;
+  transition:transform 540ms cubic-bezier(.17,.95,.27,1.07) calc(var(--i,0) * 26ms)}
+#tools #toolPill .fanb>svg:not(.fw),#tools #toolSub .fanb>svg:not(.fw){transition:transform 190ms cubic-bezier(.5,0,.9,.4)}
+
+/* ---- closed again (panel up / sub fan not asked for) : must come after the open rules ---- */
+#tools.mv #toolPill .fanb,#tools:not(.subon) #toolSub .fanb,#tools:not(.open) #toolSub .fanb,#tools.mv #toolSub .fanb{
+  transform:rotate(var(--d,0deg)) scale(.5);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform 190ms cubic-bezier(.5,0,.9,.4) calc((var(--n,7) - 1 - var(--i,0)) * 14ms),
+             opacity 150ms ease calc((var(--n,7) - 1 - var(--i,0)) * 14ms),
+             visibility 0s linear calc(210ms + (var(--n,7) - 1 - var(--i,0)) * 14ms)}
+#tools.mv #toolPill .fanb>svg:not(.fw),#tools:not(.subon) #toolSub .fanb>svg:not(.fw),#tools:not(.open) #toolSub .fanb>svg:not(.fw),#tools.mv #toolSub .fanb>svg:not(.fw){
+  transform:rotate(calc(var(--d,0deg) * -1))}
+
+/* the blue switch stays above the ring */
+#tools .fab{z-index:3!important}
+
+@media (prefers-reduced-motion:reduce){
+  #tools #toolPill .fanb,#tools #toolSub .fanb,#tools .fanb>svg:not(.fw){transition-duration:1ms!important;transition-delay:0s!important}}
+
+/* ---- wedge swap on selection change (see swap() in fan.js) ---- */
+#tools #toolGhost{position:absolute;left:var(--fcx,0px);top:var(--fcy,0px);width:0;height:0;overflow:visible;pointer-events:none;z-index:1}
+#tools #toolGhost .fanb{position:absolute;display:block;margin:0;padding:0;border:0;color:#fff;
+  background-color:rgba(14,19,32,.46);background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+  -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  transform:none;opacity:1;visibility:visible;will-change:transform,opacity;
+  transition:transform 200ms cubic-bezier(.5,0,.9,.4) calc((var(--n,7) - 1 - var(--i,0)) * 14ms),opacity 160ms ease calc((var(--n,7) - 1 - var(--i,0)) * 14ms)}
+#tools #toolGhost.out .fanb{transform:rotate(var(--d,0deg)) scale(.5);opacity:0}
+#tools #toolGhost.out .fanb>svg:not(.fw){transform:rotate(calc(var(--d,0deg) * -1));transition:transform 200ms cubic-bezier(.5,0,.9,.4)}
+/* freshly built wedges start folded, then sweep open with the normal open transition */
+#tools #toolPill .fanb.fresh,#tools.open #toolPill .fanb.fresh{transform:rotate(var(--d,0deg)) scale(.5)!important;opacity:0!important;transition:none!important}
+#tools #toolPill .fanb.fresh>svg:not(.fw),#tools.open #toolPill .fanb.fresh>svg:not(.fw){transform:rotate(calc(var(--d,0deg) * -1))!important;transition:none!important}
+
+/* ===== Vector sub-fan (hold the Vector wedge): same glass wedges / sweep as the Object fan ===== */
+#tools #toolSubV{position:absolute!important;left:var(--fcx,0px)!important;top:var(--fcy,0px)!important;
+  width:0!important;height:0!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;
+  background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  overflow:visible!important;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;
+  display:block!important;flex:none!important;pointer-events:none!important;z-index:1}
+#tools #toolSubV .fanb{position:absolute!important;display:block!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;text-shadow:none!important;
+  background-color:rgba(14,19,32,.46)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(170%)!important;backdrop-filter:blur(26px) saturate(170%)!important;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  flex:none!important;will-change:transform,opacity;
+  transform:rotate(var(--d,0deg)) scale(.5);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform 190ms cubic-bezier(.5,0,.9,.4) calc((var(--n,3) - 1 - var(--i,0)) * 14ms),opacity 150ms ease calc((var(--n,3) - 1 - var(--i,0)) * 14ms),visibility 0s linear calc(210ms + (var(--n,3) - 1 - var(--i,0)) * 14ms)}
+#tools #toolSubV .fanb:active,#tools #toolSubV .fanb.hi{background-color:rgba(70,90,125,.55)!important}
+#tools #toolSubV .fanb.on{background-color:transparent!important;background-image:var(--grad)!important}
+#tools.subvon #toolPill .fanb[data-a="vec"]{background-color:transparent!important;background-image:var(--grad)!important}
+#tools #toolSubV .fanb .fw{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:rgba(255,255,255,.17);stroke-width:2}
+#tools #toolSubV .fanb>svg:not(.fw){position:absolute;width:3.9rem;height:3.9rem;pointer-events:none;transform:rotate(calc(var(--d,0deg) * -1));transition:transform 190ms cubic-bezier(.5,0,.9,.4)}
+#tools.open.subvon #toolSubV .fanb{transform:none;opacity:1;visibility:visible;pointer-events:auto;
+  transition:transform 540ms cubic-bezier(.17,.95,.27,1.07) calc(var(--i,0) * 26ms),opacity 220ms ease calc(var(--i,0) * 26ms),visibility 0s}
+#tools.open.subvon #toolSubV .fanb>svg:not(.fw){transform:none;transition:transform 540ms cubic-bezier(.17,.95,.27,1.07) calc(var(--i,0) * 26ms)}
+#tools.mv #toolSubV .fanb,#tools:not(.subvon) #toolSubV .fanb,#tools:not(.open) #toolSubV .fanb{
+  transform:rotate(var(--d,0deg)) scale(.5);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform 190ms cubic-bezier(.5,0,.9,.4) calc((var(--n,3) - 1 - var(--i,0)) * 14ms),opacity 150ms ease calc((var(--n,3) - 1 - var(--i,0)) * 14ms),visibility 0s linear calc(210ms + (var(--n,3) - 1 - var(--i,0)) * 14ms)}
+#tools.mv #toolSubV .fanb>svg:not(.fw),#tools:not(.subvon) #toolSubV .fanb>svg:not(.fw),#tools:not(.open) #toolSubV .fanb>svg:not(.fw){transform:rotate(calc(var(--d,0deg) * -1))}
+@media (prefers-reduced-motion:reduce){#tools #toolSubV .fanb,#tools #toolSubV .fanb>svg:not(.fw){transition-duration:1ms!important;transition-delay:0s!important}}
+
+/* ===== switch + fan size (see cfg in fan.js): --fsc = 0.6 .. 1.6 ===== */
+#tools .fab{width:calc(11.6rem*var(--fsc,1))!important;height:calc(11.6rem*var(--fsc,1))!important}
+#tools .fab>svg{width:calc(6.6rem*var(--fsc,1))!important;height:calc(6.6rem*var(--fsc,1))!important;margin:calc(-3.3rem*var(--fsc,1)) 0 0 calc(-3.3rem*var(--fsc,1))!important}
+#tools #toolPill::before{width:calc(14.8rem*var(--fsc,1));height:calc(14.8rem*var(--fsc,1));left:calc(-7.4rem*var(--fsc,1));top:calc(-7.4rem*var(--fsc,1))}
+
+/* ===== Edit switch mode: blur everything, only the switch + fan stay sharp ===== */
+.swe-bg{position:absolute;inset:0;z-index:90;background:rgba(6,9,16,.52);-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);
+  opacity:0;pointer-events:none;transition:opacity .26s ease}
+#editor.swe-on .swe-bg{opacity:1;pointer-events:auto}
+#editor.swe-on #tools{z-index:91!important}
+/* the fan is forced open while editing (wedges are not clickable) */
+#tools.swe #toolPill .fanb{transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:none!important;
+  transition:transform 540ms cubic-bezier(.17,.95,.27,1.07) calc(var(--i,0) * 26ms),opacity 220ms ease calc(var(--i,0) * 26ms),visibility 0s!important}
+#tools.swe #toolPill .fanb>svg:not(.fw){transform:none!important}
+#tools.swe #toolPill::before{opacity:1!important;transform:none!important}
+#tools.swe .fab{box-shadow:0 0 0 .6rem rgba(110,175,255,.55),0 0 5rem rgba(110,175,255,.55)!important}
+#tools.swe .fab .f-star{transform:none!important;opacity:1!important}
+#tools.swe .fab .f-tf{opacity:0!important}
+
+.swe-card{position:absolute;left:4rem;right:4rem;top:7rem;z-index:92;display:flex;gap:3.4rem;align-items:stretch;
+  padding:3.4rem 3.6rem;border-radius:5.2rem;color:#fff;background:rgba(16,21,34,.82);border:1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:0 2rem 6rem rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transform:translateY(-3rem);transition:opacity .24s ease,transform .34s cubic-bezier(.2,.9,.3,1)}
+.swe-card.bot{top:auto;bottom:7rem;transform:translateY(3rem)}
+#editor.swe-on .swe-card{opacity:1;pointer-events:auto;transform:none}
+.swe-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:3rem;justify-content:space-between}
+.swe-h b{display:block;font-size:4.4rem;font-weight:800}
+.swe-h small{display:block;margin-top:.8rem;font-size:2.7rem;color:#aeb8cb}
+.swe-r{display:flex;align-items:center;gap:2.4rem;font-size:3.2rem;font-weight:700}
+.swe-r input{flex:1;min-width:0;height:6rem;accent-color:#4da3ff;touch-action:pan-y}
+.swe-r output{width:11rem;text-align:right;font-size:3.2rem;font-weight:800}
+.swe-b{display:flex;gap:2.4rem}
+.swe-b button{flex:1;height:10rem;border-radius:3.6rem;font-size:3.4rem;font-weight:800;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.swe-b button.pri{background-image:var(--grad);border-color:rgba(255,255,255,.45)}
+.swe-p{flex:none;display:flex;flex-direction:column;gap:1.8rem;align-items:center;font-size:2.8rem;font-weight:700;color:#cfd8e6}
+.swe-pad{display:grid;grid-template-columns:repeat(3,11rem);grid-auto-rows:11rem;gap:1.4rem}
+.swe-pad button{border-radius:3.2rem;font-size:4.6rem;font-weight:800;line-height:1;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:0}
+.swe-pad button.au{font-size:2.8rem}
+.swe-pad button.on{background-image:var(--grad);border-color:rgba(255,255,255,.5);box-shadow:var(--glow-soft)}
+
+/* ===== clip bar (lyrbar.js) : movable offset + shown while editing ===== */
+.lyrbar{left:calc(50% + var(--lbx,0%))!important;bottom:calc(24rem + var(--lby,0%))!important}
+#editor.swe-on .lyrbar.swe-show{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-50%,0)!important;z-index:91!important;
+  box-shadow:0 0 0 .6rem rgba(110,175,255,.55),0 0 5rem rgba(110,175,255,.45),inset 0 1px 0 rgba(255,255,255,.45)!important;touch-action:none;transition:opacity 180ms ease,box-shadow 180ms ease!important}
+#editor.swe-on .lyrbar.swe-show.swe-drag{box-shadow:0 0 0 .8rem rgba(140,195,255,.8),0 0 6rem rgba(110,175,255,.7),inset 0 1px 0 rgba(255,255,255,.45)!important}
+#editor.swe-on .lyrbar.swe-show .lb-b{pointer-events:none}

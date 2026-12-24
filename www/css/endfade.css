@@ -1,0 +1,5 @@
+/* ===== endfade.css - rulers end exactly at their min / max and the two ends fade out ===== */
+.es-tk,.xr-tk{width:var(--len,600rem);
+ -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.06) 0,#000 var(--fd,13rem),#000 calc(100% - var(--fd,13rem)),rgba(0,0,0,.06) 100%);
+ mask-image:linear-gradient(90deg,rgba(0,0,0,.06) 0,#000 var(--fd,13rem),#000 calc(100% - var(--fd,13rem)),rgba(0,0,0,.06) 100%)}
+.toast{will-change:opacity,transform}
