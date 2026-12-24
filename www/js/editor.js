@@ -143,6 +143,10 @@ function clip(l){
  if(l.k==="vid"&&A.RK)A.RK.mark(e,l);
  if(l.k==="txt"&&l.ta&&l.ta.kf){var sn2={};["s","e"].forEach(function(key){(l.ta.kf[key]||[]).forEach(function(k){var q=(+k.t).toFixed(3);if(sn2[q])return;sn2[q]=1;var m=el("kfi tak","b");m.style.left="calc(var(--pps)*"+k.t+"rem)";e.appendChild(m)})})}
  if(l.k==="aud")e.insertAdjacentHTML("beforeend",fadeHTML(l));
+ var cd=el("cdl"),th=mm&&mm.thumb&&/^(vid|img|mdl)$/.test(l.k),ttl={vid:"Video",img:"Photo",txt:"Text",aud:"Audio",shp:"Shape",grp:"Group",mdl:"3D Model",cam:"Camera"}[l.k]||NM[l.k]||"Layer";
+ cd.innerHTML='<i class="ci"></i><span><b></b><small></small></span>';if(th)cd.firstChild.style.backgroundImage='url("'+mm.thumb+'")';
+ cd.querySelector("b").textContent=ttl;cd.querySelector("small").textContent=l.k==="grp"?gname(l):l.k==="txt"?(l.t||"Text"):l.sn||l.n||l.name||(mm&&mm.name)||ttl;
+ e.classList.add("nx");e.appendChild(cd);
  if(l.lc){e.style.setProperty("--lc",l.lc);e.classList.add("tg");e.insertAdjacentHTML("beforeend",'<i class="tgb"></i>')}
  e.insertAdjacentHTML("beforeend",'<b class="h l"></b><b class="h r"></b>');return e}
 /* ---- Auto text arrange (ported from Apex Cut 33): later start = higher up; same start = the LONGER one on top.

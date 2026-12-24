@@ -30,9 +30,11 @@ function durOf(p){ /* project length = end of the last top-level layer (saved by
  try{var m=JSON.parse(localStorage.getItem("apexcut.tl."+p.id));if(m&&m.L&&m.L.length){var e=0;m.L.forEach(function(l){e=Math.max(e,(+l.s||0)+(+l.d||0))});return e}}catch(x){}
  return 0}
 function mmss(s){s=Math.round(s);return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+(s%60)).slice(-2)}
+window.ApexPhotoProj=function(id,m){var p=S.projects.filter(function(x){return x.id===id})[0];if(!p){p={id:id,kind:"photo",name:"Photo "+(S.projects.filter(function(x){return x.kind==="photo"}).length+1)};S.projects.unshift(p)}p.pid=id;p.snap=m.snap;p.w=m.w;p.h=m.h;save();renderGrid()};
 function renderGrid(){
  $("#grid").innerHTML=S.projects.map(function(p){
   var icon="";
+  if(p.kind==="photo")return '<div class="card" data-id="'+p.id+'"><div class="thumb real" style="background:#05070b url('+p.snap+') center/contain no-repeat"><span class="cdur">Photo</span></div><div class="cinfo"><div class="ctx"><div class="cname">'+esc(p.name)+'</div><div class="cmeta">'+p.w+' \u00d7 '+p.h+'</div></div><button class="cdots" data-dots="'+p.id+'" aria-label="More"><svg><use href="#i-dots"/></svg></button></div></div>';
   var d=mmss(durOf(p));
   return '<div class="card" data-id="'+p.id+'">'+
    '<div class="thumb'+(p.snap?" real":"")+'" style="'+(p.snap?"background:#05070b url("+p.snap+") center/"+(ratioOf(p)[0]/ratioOf(p)[1]>=1.3?"cover":"contain")+" no-repeat":"background:#000")+'">'+icon+
@@ -46,7 +48,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 $("#grid").addEventListener("click",function(e){
  var d=e.target.closest("[data-dots]");
  if(d){e.stopPropagation();openCardMenu(d,d.dataset.dots);return}
- var c=e.target.closest(".card");if(c){var p=S.projects.filter(function(x){return x.id===c.dataset.id})[0];if(p)openEditor(p)}
+ var c=e.target.closest(".card");if(c){var p=S.projects.filter(function(x){return x.id===c.dataset.id})[0];if(p&&p.kind==="photo")openPhoto(p);else if(p)openEditor(p)}
 });
 var menuFor=null;
 function openCardMenu(btn,id){
@@ -64,7 +66,8 @@ $("#cardMenu").addEventListener("click",function(e){
 document.addEventListener("pointerdown",function(e){if(!e.target.closest("#cardMenu")&&!e.target.closest("[data-dots]"))$("#cardMenu").classList.remove("on");
  if(!e.target.closest(".prow")&&!e.target.closest(".gmenu"))closeMenus()});
 
-$("#btnFiles").onclick=function(){if(window.ApexPhoto)return ApexPhoto();if(window._phL)return;window._phL=1;var c=document.createElement("link");c.rel="stylesheet";c.href="css/photo.css";var j=document.createElement("script");j.src="js/photo.js";j.onerror=function(){window._phL=0};c.onload=function(){document.head.appendChild(j)};j.onload=function(){ApexPhoto()};c.onerror=function(){window._phL=0};document.head.appendChild(c)};
+function openPhoto(p){if(window.ApexPhoto)return ApexPhoto(p);if(window._phL)return;window._phL=1;var c=document.createElement("link");c.rel="stylesheet";c.href="css/photo.css";var j=document.createElement("script");j.src="js/photo.js";j.onerror=function(){window._phL=0};c.onload=function(){document.head.appendChild(j)};j.onload=function(){ApexPhoto(p)};c.onerror=function(){window._phL=0};document.head.appendChild(c)}
+$("#btnFiles").onclick=function(){openPhoto()};
 $("#btnAll").onclick=function(){var g=$("#grid");g.scrollTo({top:0,behavior:"smooth"})};
 
 /* ---------- app settings panel (gear) : blurred backdrop like New Project ---------- */
