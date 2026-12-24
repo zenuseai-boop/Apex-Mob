@@ -1,0 +1,11 @@
+.clip.nx{font-size:0}
+.clip .cdl{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;align-items:center;gap:1.4rem;padding:0 1.6rem;border-radius:inherit;border:1px solid #ffffff3a;color:#fff;overflow:hidden;
+ background:linear-gradient(90deg,#1b1e27 25%,#1b1e2700 70%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--hc) 55%,#1b1e27) 0 1.4rem,color-mix(in srgb,var(--hc) 25%,#1b1e27) 1.4rem 2.8rem)}
+.clip.aud .cdl{background:linear-gradient(90deg,#1b1e27cc,#1b1e2720)}
+.cdl .ci{flex:none;width:2.4rem;height:2.4rem;border-radius:.6rem;background:var(--lc,var(--hc)) center/cover;transform:rotate(45deg)}
+.cdl .ci[style]{width:5rem;height:5rem;border-radius:1.2rem;transform:none;border:.4rem solid var(--lc,var(--hc))}
+.cdl span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.cdl b{font-size:2.8rem}.cdl small{font-size:2.6rem;font-weight:400;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip .h,.clip .kfi,.clip .tgb,.clip .fh{z-index:4}
+html[data-ui="light"] .clip .cdl{color:#17181c;border-color:#0000001f;background:linear-gradient(90deg,#fff 25%,#fff0 70%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--hc) 24%,#fff) 0 1.4rem,color-mix(in srgb,var(--hc) 9%,#fff) 1.4rem 2.8rem)}
+.clip.nx .tgb{display:none}
