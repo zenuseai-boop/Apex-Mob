@@ -517,7 +517,7 @@ shield.addEventListener("pointermove",function(e){if(shDown)shPos(e)});
 /* the blue orb flies between the blue switch and the notch (same FLIP as the transform panel) */
 function pnFabClean(){clearTimeout(pnFlyT);if(pnFab){pnFab.style.transition="";pnFab.style.opacity=""}}
 function pnOrbTo(fr){var or=pnOb.getBoundingClientRect();pnOb.style.transform="translate("+(fr.left+fr.width/2-or.left-or.width/2).toFixed(1)+"px,"+(fr.top+fr.height/2-or.top-or.height/2).toFixed(1)+"px) scale("+(fr.width/or.width).toFixed(3)+")"}
-function pnFlyIn(fr){
+function pnFlyIn(fr){pnOb.getAnimations&&pnOb.getAnimations().forEach(function(a){a.cancel()});
  pnFabClean();pnOb.classList.remove("live");pnOb.style.transition="none";pnOb.style.transform="";
  if(!fr||fr.width<4){pnOb.classList.add("show");pnOb.style.transition="";requestAnimationFrame(function(){pnOb.classList.add("live")});return}
  pnOrbTo(fr);pnOb.classList.add("show");void pnOb.offsetWidth;
@@ -529,9 +529,9 @@ function pnFlyOut(){
  var tp=$("#toolPill");if(tp)tp.setAttribute("aria-hidden","false");
  void pnFab.offsetWidth;var fr=pnFab.getBoundingClientRect();pnOb.classList.remove("live");
  if(fr.width<4){pnOb.classList.remove("show");pnFabClean();return}
- pnOb.style.transition="transform .5s cubic-bezier(.45,0,.2,1),opacity .18s ease";pnOrbTo(fr);
- pnFlyT=setTimeout(function(){pnFab.style.transition="none";pnFab.style.opacity="";pnOb.style.transition="none";pnOb.classList.remove("show");
-  void pnOb.offsetWidth;pnOb.style.transform="";pnOb.style.transition="";pnFab.style.transition=""},520)}
+ pnOb.style.transition="transform .46s cubic-bezier(.32,.72,0,1)";pnOrbTo(fr);var F=pnFab;F.style.opacity="";if(F.animate){F.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],460);pnOb.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:460,fill:"forwards"})}
+ pnFlyT=setTimeout(function(){pnFab.style.transition="none";pnFab.style.opacity="";pnOb.style.transition="none";pnOb.classList.remove("show");pnOb.getAnimations&&pnOb.getAnimations().forEach(function(a){a.cancel()});
+  void pnOb.offsetWidth;pnOb.style.transform="";pnOb.style.transition="";pnFab.style.transition=""},470)}
 function pnOrbOff(){clearTimeout(pnFlyT);pnOb.classList.remove("live","show");pnOb.style.transition="";pnOb.style.transform="";pnFabClean()}
 
 /* ---- tool fan (hand-fan wedges around the orb, same shapes / sweep as the Tool tab fan) ---- */

@@ -4,7 +4,7 @@
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var A=window.AX,S=A.S,tl=$("#tl"),secV=$("#secV"),secA=$("#secA"),dv=$("#divider");
 var HV=9.4,HS=12.4,HA=8.6,TOT=72.2,DEF=41.7,PAD=19.5,PADV=16,MAXT=600;
-var KH=7.4,NM={mdl:"3D Model",img:"Photo",shp:"Shape",sol:"Solid",nul:"Null",adj:"Adjustment",vec:"Vector",cam:"Camera"},PN={pos:"Position",poi:"Point of Interest",fov:"Angle of View",anc:"Anchor",scl:"Scale",rot:"Rotation",opa:"Opacity",lvl:"Level",fin:"Fade In",fout:"Fade Out"},PDEF={pos:[0,0,0],poi:[0,0,0],fov:[39.6],anc:[0,0],scl:[100],rot:[0,0,0],opa:[100],lvl:[0],fin:[0],fout:[0]},PU={pos:"",poi:"",fov:"\u00B0",anc:"",scl:"%",rot:"\u00B0",opa:"%",lvl:" dB",fin:" s",fout:" s"};
+var KH=4.6,NM={mdl:"3D Model",img:"Photo",shp:"Shape",sol:"Solid",nul:"Null",adj:"Adjustment",vec:"Vector",cam:"Camera"},PN={pos:"Position",poi:"Point of Interest",fov:"Angle of View",anc:"Anchor",scl:"Scale",rot:"Rotation",opa:"Opacity",lvl:"Level",fin:"Fade In",fout:"Fade Out"},PDEF={pos:[0,0,0],poi:[0,0,0],fov:[39.6],anc:[0,0],scl:[100],rot:[0,0,0],opa:[100],lvl:[0],fin:[0],fout:[0]},PU={pos:"",poi:"",fov:"\u00B0",anc:"",scl:"%",rot:"\u00B0",opa:"%",lvl:" dB",fin:" s",fout:" s"};
 var ROOT=null,stack=[],gtap=null,ENTER=false,LEAVE=false;
 var foc=false,inFoc=false,svV=0,svA=0,pps=.98,fit=false,snapOn=true,sel=null,nid=10,hist=[],fut=[],M=null,split=null,cur=null,msel=[],selP={};
 var BARS=[10,22,32,16,28,36,20,12,26,34,18,30,38,24,14,28,34,20,10,26,32,16,24,36,18,28,22,12,30,26,16,34,20,28,14,32,22,10,26,36,18,24,30,16,28,34,20,12,26,32];
@@ -86,7 +86,7 @@ function norm(){
 function build(sec,kind,n){
  for(var r=0;r<n;r++){
   var ln=el("lane"),lin=el("lin"),ls=M.L.filter(function(l){return (l.k==="aud")===(kind==="a")&&l.r===r}),
-   base=kind==="a"?HA:(r===0?HS:HV),hasK=ls.some(hasKF),open=hasK&&ls.some(function(l){return l.x}),PR=propsFor(ls,kind);
+   base=kind==="a"?HA:(r===0?HS:HV),hasK=ls.some(hasKF),PR=propsFor(ls,kind).filter(function(p){return !/^(pos|scl|rot|opa)$/.test(p)||p===(A.TFP||"pos")}),open=hasK&&PR.length>0&&ls.some(function(l){return l.x||l.i===sel});
   ln.dataset.r=r;ln.dataset.k=kind;ln.dataset.base=base;ln.dataset.n=PR.length;ln.style.height=(base+(open?PR.length*KH:0))+"rem";lin.style.height=base+"rem";
   if(hasK){ln.classList.add("kf");if(open)ln.classList.add("open")}
   if(ENTER&&foc)ln.classList.add("fi");else if(LEAVE)ln.classList.add("fx");
@@ -102,8 +102,8 @@ function build(sec,kind,n){
     var kin=el("lin kin");kin.style.top=(base+i*KH)+"rem";kin.style.height=KH+"rem";
     ls.forEach(function(l){((l.kf&&l.kf[p])||[]).forEach(function(k){var d=el("kfd"+(k.e||(function(a,j){return j>0&&a[j-1].e})(l.kf[p],l.kf[p].indexOf(k))?" ez":"")+(l.i===sel?" on":""));d.dataset.i=l.i;d.dataset.p=p;d.dataset.k=l.kf[p].indexOf(k);d.style.left="calc(var(--pps)*"+(l.s+k.t)+"rem)";kin.appendChild(d)})});
     ln.appendChild(kin);
-    var L0=find(sel)&&ls.indexOf(find(sel))>=0?find(sel):ls[0],pb=el("plb","button");pb.dataset.p=p;pb.dataset.i=L0.i;pb.style.top=(base+i*KH)+"rem";pb.style.height=KH+"rem";
-    pb.innerHTML="<b></b><span>"+PN[p]+" <i>"+fv(L0,p)+"</i></span><u class=\"plh\" aria-label=\"Hide labels\"></u>";ln.appendChild(pb)})}
+    })}
+  if(ls.length&&n>1&&!ln.classList.contains("fo")){var gp=el("rgrip","button");gp.type="button";gp.setAttribute("aria-label","Move row");gp.style.height=(base-1.8)+"rem";gp.innerHTML="<i></i>";ln.appendChild(gp)}
   sec.appendChild(ln)}
  var p=el("pad");p.style.height=(kind==="a"?PAD:PADV)+"rem";sec.appendChild(p)
 }
@@ -253,6 +253,7 @@ function overlap(l,r,s,d){return M.L.some(function(o){return o!==l&&((o.k==="aud
 tl.addEventListener("pointerdown",function(e){
  if(e.target.closest(".divider,.eye,.tw,.plb,.fxb,.d3b"))return;
  if(S.playing)A.stop();
+ var gr=e.target.closest(".rgrip");if(gr){rowDrag(e,gr);return}
  var kd=e.target.closest(".kfd");if(kd){kfDrag(e,kd);return}
  var c=e.target.closest(".clip"),h=e.target.closest(".h"),L=c&&find(+c.dataset.i),sec=e.target.closest(".sec"),
   mode=!c?"scrub":h?(h.classList.contains("l")?"tl":"tr"):"move",REM=rem(),
@@ -264,10 +265,7 @@ tl.addEventListener("pointerdown",function(e){
   var gm=msel.map(find).filter(Boolean);
   if(gm.length>1){p.gm=gm;p.gmin=Math.min.apply(0,gm.map(function(m){return m.s}));p.gmax=Math.max.apply(0,gm.map(function(m){return m.s+m.d}));
    p.ge=gm.map(function(m){return {l:m,el:tl.querySelector('.clip[data-i="'+m.i+'"]'),same:(m.k==="aud")===(L.k==="aud")}}).filter(function(g){return g.el})}}
- var isSel=!!(L&&mode==="move"&&(L.i===sel||msel.indexOf(L.i)>=0)),near=Math.abs(e.clientX-(tlR.left+54*REM))<REM*15;   /* grabbed close to the playhead -> slides sideways only; grabbed far away + press-and-hold -> row order only */   /* an already selected layer slides at once; the others need a short press-and-hold */
  function els(){return p.ge?p.ge.map(function(g){return g.el}):(c?[c]:[])}
- /* layer order: vertical move only unlocks after press-and-hold (so a sideways drag never changes the row) */
- if(mode==="move"&&!near)p.ht=setTimeout(function(){if(!p.moved){p.hold=true;p.hy=p.y;p.hsc=sec?sec.scrollTop:0;els().forEach(function(x){x.classList.add("lift")});HX.hold();p.dirty=true}},240);
  function cacheLanes(){if(p.lc)return;var secEl=L.k==="aud"?secA:secV;p.sk=secEl;p.sr=secEl.getBoundingClientRect();
   p.lc=$$(".lane",secEl).map(function(ln){var has=p.ge?p.ge.some(function(g){return ln.contains(g.el)}):ln.contains(c);if(has)ln.classList.add("up");return {el:ln,r:+ln.dataset.r,t:ln.offsetTop,b:ln.offsetTop+ln.offsetHeight}})}
  function ptRow(){ /* lane under the finger (same section), measured from cached geometry - no layout reads while dragging */
@@ -275,7 +273,7 @@ tl.addEventListener("pointerdown",function(e){
   p.lc.forEach(function(o){var d=yy<o.t?o.t-yy:yy>o.b?yy-o.b:0;if(d<bd){bd=d;best=o.r}});return best}
  function upd(){
   var ps=pps*REM,dt=S.t-p.t0;
-  if(mode==="scrub"){A.setT(p.t0-(p.x-p.x0)/ps);if(sec)sec.scrollTop=p.sc0-(p.y-p.y0);return}
+  if(mode==="scrub"){p.tv=p.t0-(p.x-p.x0)/ps;p.sv=p.sc0-(p.y-p.y0);if(!p.sf)p.sf=requestAnimationFrame(function(){p.sf=0;A.setT(p.tv);if(sec)sec.scrollTop=p.sv});return}
   var dx=(p.x-p.x0)/ps+dt,e=c;
   if(mode==="move"){
    var ns=p.hold?p.s:Math.max(0,snapV(Math.max(0,Math.min(MAXT-p.d,p.s+dx)),p.gm||L,p.d));if(p.hold)sl.style.display="none";
@@ -308,7 +306,7 @@ tl.addEventListener("pointerdown",function(e){
   if(p.dirty){p.dirty=false;upd()}
   raf=requestAnimationFrame(loop)}
  function mv(ev){p.x=ev.clientX;p.y=ev.clientY;
-  if(!p.moved){if(Math.hypot(p.x-p.x0,p.y-p.y0)<6)return;p.moved=true;if(!isSel)clearTimeout(p.ht);if(mode==="move"&&!p.hold&&!isSel&&!near)mode="scrub";
+  if(!p.moved){if(Math.hypot(p.x-p.x0,p.y-p.y0)<6)return;p.moved=true;if(mode==="move"&&Math.abs(p.y-p.y0)>Math.abs(p.x-p.x0))mode="scrub";
    document.body.classList.add("tdrag");
    if(mode!=="scrub"){push();if(mode==="move")els().forEach(function(x){x.classList.add("drag")})}
    raf=requestAnimationFrame(loop)}
@@ -338,6 +336,32 @@ tl.addEventListener("pointerdown",function(e){
   norm();render();save()}
  tl.addEventListener("pointermove",mv);tl.addEventListener("pointerup",up);tl.addEventListener("pointercancel",up);
 });
+
+/* ---- row grip: the only way to move a row up / down ---- */
+function rowDrag(e,gr){
+ var ln=gr.parentNode,sec=ln.closest(".sec"),k=ln.dataset.k,from=+ln.dataset.r,to=from,REM=rem(),
+  lanes=$$(".lane",sec).map(function(n){return {el:n,r:+n.dataset.r,t:n.offsetTop,h:n.offsetHeight}}),
+  me=lanes.filter(function(o){return o.el===ln})[0],y=e.clientY,y0=y,sc0=sec.scrollTop,raf=0;
+ e.preventDefault();tl.setPointerCapture(e.pointerId);ln.classList.add("rdrag");sec.classList.add("rsort");HX.hold();
+ function loop(){
+  var b=sec.getBoundingClientRect(),u=REM*7;
+  if(y<b.top+u)sec.scrollTop-=REM*1.4;else if(y>b.bottom-u)sec.scrollTop+=REM*1.4;
+  var dy=y-y0+sec.scrollTop-sc0,mid=me.t+me.h/2+dy,n=0;
+  lanes.forEach(function(o){if(o!==me&&mid>o.t+o.h/2)n++});
+  if(n!==to){to=n;HX.tick()}
+  ln.style.transform="translate3d(0,"+dy+"px,0)";
+  lanes.forEach(function(o){if(o===me)return;var d=o.r>from&&o.r<=to?-me.h:o.r<from&&o.r>=to?me.h:0;o.el.style.transform=d?"translate3d(0,"+d+"px,0)":""});
+  raf=requestAnimationFrame(loop)}
+ function mv(ev){y=ev.clientY}
+ function up(ev){
+  tl.removeEventListener("pointermove",mv);tl.removeEventListener("pointerup",up);tl.removeEventListener("pointercancel",up);cancelAnimationFrame(raf);
+  lanes.forEach(function(o){o.el.style.transform=""});ln.classList.remove("rdrag");sec.classList.remove("rsort");
+  if(ev.type==="pointercancel"||to===from)return;
+  push();
+  M.L.forEach(function(l){if((l.k==="aud")!==(k==="a"))return;
+   if(l.r===from)l.r=to;else if(from<to&&l.r>from&&l.r<=to)l.r--;else if(to<from&&l.r>=to&&l.r<from)l.r++});
+  norm();render();save()}
+ tl.addEventListener("pointermove",mv);tl.addEventListener("pointerup",up);tl.addEventListener("pointercancel",up);raf=requestAnimationFrame(loop)}
 
 /* ---- keyframe diamond: tap = pick layer + property and jump there, drag = move the keyframe in time ---- */
 function kfDrag(e,kd){

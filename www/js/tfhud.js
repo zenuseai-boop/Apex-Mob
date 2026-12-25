@@ -128,7 +128,7 @@ var swT2=0;
 function setProp(p){
  if(!DEF[p]||p===prop)return;
  var dir=tIdx(p)>tIdx(prop)?1:-1,l=L(),from=l?cur(l):0;
- prop=p;closeMenu();rl.classList.add("tfh-swp");clearTimeout(swT);clearTimeout(swT2);
+ prop=p;A.TFP=p;A.E.render();closeMenu();rl.classList.add("tfh-swp");clearTimeout(swT);clearTimeout(swT2);
  [].forEach.call(h.querySelectorAll(".tfh-t"),function(b){b.classList.toggle("on",b.dataset.p===prop)});placeSel(true);
  /* old ticks slide away + fade, the new ruler slides in from the other side */
  tk.style.transition="opacity .13s ease,transform .15s ease";tk.style.opacity="0";tk.style.transform="translateX("+(-dir*6)+"rem)";
@@ -197,7 +197,7 @@ function fabClean(){clearTimeout(flyT);fab.style.transition="";fab.style.opacity
 function orbTo(fr,dur,ease){
  var or=orb.getBoundingClientRect();
  orb.style.transform="translate("+(fr.left+fr.width/2-or.left-or.width/2).toFixed(1)+"px,"+(fr.top+fr.height/2-or.top-or.height/2).toFixed(1)+"px) scale("+(fr.width/or.width).toFixed(3)+")"}
-function flyIn(fr){
+function flyIn(fr){orb.getAnimations&&orb.getAnimations().forEach(function(a){a.cancel()});
  fabClean();orb.classList.remove("live","kf");orb.classList.remove("star");
  orb.style.transition="none";orb.style.transform="";
  if(!fr||fr.width<4){orb.classList.add("show");orb.style.transition="";requestAnimationFrame(function(){orb.classList.add("star","live")});return}
@@ -211,19 +211,18 @@ function flyOut(done){
  void fab.offsetWidth;var fr=fab.getBoundingClientRect();
  orb.classList.remove("live","kf");
  if(fr.width<4){orb.classList.remove("show");fabClean();done&&done();return}
- orb.style.transition="transform .5s cubic-bezier(.45,0,.2,1),opacity .18s ease";
- orbTo(fr);orb.classList.remove("star");
+ orb.style.transition="transform .46s cubic-bezier(.32,.72,0,1)";orbTo(fr);var F=fab;F.style.opacity="";if(F.animate){F.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],460);orb.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:460,fill:"forwards"})}orb.classList.remove("star");
  flyT=setTimeout(function(){
-  fab.style.transition="none";fab.style.opacity="";orb.style.transition="none";orb.classList.remove("show");
-  void orb.offsetWidth;orb.style.transform="";orb.style.transition="";fab.style.transition="";done&&done()},520)}
+  fab.style.transition="none";fab.style.opacity="";orb.style.transition="none";orb.classList.remove("show");orb.getAnimations&&orb.getAnimations().forEach(function(a){a.cancel()});
+  void orb.offsetWidth;orb.style.transform="";orb.style.transition="";fab.style.transition="";done&&done()},470)}
 
 /* ---- open / close ---- */
-function open(p){
+function open(p){orb.getAnimations&&orb.getAnimations().forEach(function(a){a.cancel()});
  var l=L();if(!l||on)return;if(p&&DEF[p])prop=p;
  X.prep();
  if(l.k==="aud")return;
  var fr=fab.getBoundingClientRect();
- on=true;h.classList.add("on");h.setAttribute("aria-hidden","false");
+ on=true;A.TFP=prop;A.E.render();h.classList.add("on");h.setAttribute("aria-hidden","false");
  ed.classList.add("tfh-on");tools.classList.add("mv");
  refresh(false);flyIn(fr);requestAnimationFrame(function(){placeSel(false)})}
 function close(restore){

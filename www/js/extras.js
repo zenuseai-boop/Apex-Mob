@@ -13,8 +13,8 @@ var BT={
  edit:["i-edit","Edit"],cut:["i-cut","Split"],dup:["i-layout","Duplicate"],del:["i-trash","Delete"],etxt:["i-text","Edit text"],
  trimin:["i-trimin","Trim in point"],split:["i-split","Split"],trimout:["i-trimout","Trim out point"],
  fill:["i-fill","Color & Fill"],border:["i-border","Border & Shadow"],blend:["i-blend","Blending"],fx:["i-fx","Effects"],shape:["i-shape","Shapes"],eshape:["i-edit","Edit shape"],tcolor:["i-tcolor","Text color"],tanim:["i-tanim","Text animator"],
- obj:["i-object","Object"],nul:["i-null","Null"],adj:["i-adjl","Adjustment layer"],cam:["i-camera","Camera layer"],camo:["i-camera","Camera options"],vec:["i-vec","Vector drawing"],sol:["i-solid","Solid layer"],extract:["i-extract","Extract audio"],aud:["i-vol","Audio level & fades"],bgr:["i-bgr","Remove background"],txtl:["i-txtl","Text layer"],spd:["i-time","Speed"],m3s:["i-3d","Model spin"],trk:["i-track","Track Motion"],att:["i-track","Attach to Track"]};
-var SETS={none:["txtl","obj","vec","sol","border","blend","fx","shape"],selA:["vec"],selCam:["camo"],selAud:["aud","vec"],sel:["vec","border","blend","fx"],selJ:["vec","fx"],selt:["etxt","tcolor","tanim","vec","border","blend","fx"],selS:["fill","vec","border","blend","fx"],selSh:["eshape","fill","vec","border","blend","fx"],selV:["extract","aud","vec","border","blend","fx"],selM:["extract","vec"],selB:["bgr","vec","border","blend","fx"],selVB:["bgr","extract","aud","vec","border","blend","fx"],selVec:["vec","border","blend","fx"]};
+ grp:["i-group","Group"],pconv:["i-penconv","Convert Vertex"],pfth:["i-penfeather","Mask Feather"],obj:["i-object","Object"],nul:["i-null","Null"],adj:["i-adjl","Adjustment layer"],cam:["i-camera","Camera layer"],camo:["i-camera","Camera options"],vec:["i-vec","Vector drawing"],sol:["i-solid","Solid layer"],extract:["i-extract","Extract audio"],aud:["i-vol","Audio level & fades"],bgr:["i-bgr","Remove background"],txtl:["i-txtl","Text layer"],spd:["i-time","Speed"],m3s:["i-3d","Model spin"],trk:["i-track","Track Motion"],att:["i-track","Attach to Track"]};
+var SETS={none:["txtl","nul","adj","cam","grp","vec","sol","border","blend","fx","shape"],selA:["vec"],selCam:["camo"],selAud:["aud","vec"],sel:["vec","border","blend","fx"],selJ:["vec","fx"],selt:["etxt","tcolor","tanim","vec","border","blend","fx"],selS:["fill","vec","border","blend","fx"],selSh:["eshape","fill","vec","border","blend","fx"],selV:["extract","aud","vec","border","blend","fx"],selM:["extract","vec"],selB:["bgr","vec","border","blend","fx"],selVB:["bgr","extract","aud","vec","border","blend","fx"],selVec:["vec","border","blend","fx"]};
 var curSet="",curList=[];
 function kindSet(){var l=E.M()&&E.sel()&&E.find(E.sel());
  if(l)return l.k==="txt"?"selt":l.k==="shp"?"selSh":l.k==="sol"?"selS":l.k==="aud"?"selAud":l.k==="nul"?"selA":l.k==="cam"?"selCam":l.k==="adj"?"selJ":l.k==="vec"?"selVec":(l.k==="vid"||l.k==="img")?(E.hasAud(l)?"selVB":"selB"):E.hasAud(l)?"selV":"sel";
@@ -26,9 +26,10 @@ function buildPanel(){
  if(l&&A.TRK)A.TRK.items(l).forEach(function(it){list.push(it[0])});
  if(l&&l.k==="mdl")list.push("m3s");
  if(l&&l.k==="vid"&&A.SPD)list.push("spd"); /* stopwatch: Speed / Speed Ramp / Reverse menu */
+ var vi=list.indexOf("vec");if(vi>=0)list.splice(vi+1,0,"pconv","pfth");
  var key=k+"|"+list.join();if(key===curSet)return;curSet=key;curList=list;
  pill.classList.toggle("four",list.length<=4);fab.classList.toggle("sel",k!=="none"&&k!=="selM");
- pill.innerHTML=list.map(function(a){var b=BT[a];return '<button data-a="'+a+'" aria-label="'+b[1]+'"><svg><use href="#'+b[0]+'"/></svg></button>'}).join("");
+ var SHORT={txtl:"Text",nul:"Null",adj:"Adjust",cam:"Camera",grp:"Group",vec:"Vector",pconv:"Vertex",pfth:"Feather",sol:"Solid",border:"Border",blend:"Blend",fill:"Fill",eshape:"Shape",tcolor:"Color",tanim:"Animate",etext:"Edit"};pill.innerHTML=list.map(function(a){var b=BT[a];return '<button data-a="'+a+'" aria-label="'+b[1]+'" data-s="'+(SHORT[a]||b[1])+'"><svg><use href="#'+b[0]+'"/></svg></button>'}).join("");
  pill.scrollLeft=0;layPill()}
 /* only 4 icons fit in the pill; the rest scroll sideways */
 function layPill(){if(A.DOCK&&A.DOCK.isFree()){A.DOCK.layout();return}var w=pill.clientWidth;if(!w||curList.length<=4){pill.style.removeProperty("--pg");return}
@@ -58,6 +59,8 @@ pill.addEventListener("click",function(e){
  else if(a==="bgr"){if(A.BG)A.BG.open()}
  else if(a==="obj"){if(A.FAN)A.FAN.toggleSub()}
  else if(a==="txtl"){E.addText()}
+ else if(a==="pconv"||a==="pfth"){document.dispatchEvent(new CustomEvent("apex:vecpick",{detail:a==="pconv"?"conv":"feather"}))}
+ else if(a==="grp"){if(E.addEmptyGroup){E.addEmptyGroup();A.toast("Empty group added")}}
  else if(a==="cam"){if(A.CAM)A.CAM.add()}
  else if(a==="camo"){if(A.CAM)A.CAM.open()}
  else if(a==="nul"||a==="adj"||a==="sol"){E.addLayer(a==="sol"?{k:"sol",fill:{m:"solid",c:"#7c6cff",o:100}}:{k:a},true);A.toast(BT[a][1]+" added")}
@@ -65,16 +68,14 @@ pill.addEventListener("click",function(e){
  else if(a==="border"||a==="blend"||a==="fx"){if(A.XP)A.XP.open(a)}
 });
 
-/* blue switch: tap = show / hide the pill, hold = add menu (no layer) or transform panel (layer selected) */
-var hold=0,held=false;
-function setOpen(o){tools.classList.toggle("open",o);pill.setAttribute("aria-hidden",o?"false":"true");if(!o){if(A.SE)A.SE.close();closeMP(false);closeSP();closeCP();closeFP();closeVP();if(A.BG)A.BG.close();if(A.PEN)A.PEN.close();if(A.XP)A.XP.close(false);if(A.TA)A.TA.close(false);if(A.TH)A.TH.close(false);if(A.TP)A.TP.close()}else layPill()}
-fab.onclick=null;
-fab.addEventListener("pointerdown",function(e){held=false;clearTimeout(hold);if(A.DOCK)A.DOCK.down(e);hold=setTimeout(function(){held=true;HX.hold();
- if(E.sel()&&E.find(E.sel())){var hl=E.find(E.sel());if(hl.k==="cam"&&A.CAM)A.CAM.open();else if(A.TH&&hl.k!=="aud")A.TH.open();else openMP("a")}else E.openAdd()},420)});
-["pointerup","pointercancel","pointerleave"].forEach(function(n){fab.addEventListener(n,function(e){if(n!=="pointerleave"||!(A.DOCK&&A.DOCK.dragging()))clearTimeout(hold);if(n!=="pointerleave"&&A.DOCK)A.DOCK.up(e)})});
-fab.addEventListener("pointermove",function(e){if(A.DOCK&&A.DOCK.move(e)){clearTimeout(hold);held=false}});
-fab.addEventListener("click",function(e){e.stopPropagation();if(A.DOCK&&A.DOCK.wasDrag()){held=false;return}if(held){held=false;return}setOpen(!tools.classList.contains("open"))});
-fab.addEventListener("contextmenu",function(e){e.preventDefault()});
+/* bottom tab: tools are always shown; Add and Transform are one tap */
+function setOpen(o){tools.classList.toggle("open",o);pill.setAttribute("aria-hidden",o?"false":"true")}
+setOpen(true);
+/* one blue button: Add, and it morphs into Transform while a layer is selected */
+fab.onclick=function(e){e.stopPropagation();if(A.tabDragged&&A.tabDragged())return;
+ var l=fab.classList.contains("sel")&&E.sel()&&E.find(E.sel());if(!l){E.openAdd();return}
+ if(l.k==="cam"&&A.CAM)A.CAM.open();else if(A.TH&&l.k!=="aud")A.TH.open();else openMP("a")};
+
 
 /* ---------- transform panel (Position / Scale / Rotate / Opacity + Anchor & Align) ---------- */
 var UN={pos:"",anc:"",scl:"%",rot:"\u00B0",opa:"%",lvl:" dB",fin:" s",fout:" s"};
@@ -647,7 +648,7 @@ $("#exOk").onclick=function(){var b=exp.blob;if(!b)return;var nm=(S.cur.name||"A
     return FS.appendFile({path:nm,data:b64,directory:"CACHE"})}).then(function(){$("#exS").textContent="Saving to Gallery\u2026 "+Math.min(99,Math.round(pos/b.size*100))+"%";return piece()})}
   piece().then(function(){if(!uri)throw new Error("empty");return GS.save({uri:uri,name:nm,mime:b.type||(vidX?"video/mp4":"application/octet-stream"),folder:"Apex Pro"})}).then(function(){
    try{FS.deleteFile({path:nm,directory:"CACHE"}).catch(function(){})}catch(x){}
-   ok.disabled=false;exClose();A.toast(vidX?"Saved to Gallery \u00B7 Apex Pro folder":/^(png|gif)$/.test(exp.ext)?"Saved to Gallery \u00B7 Pictures/Apex Pro":"Saved to Downloads \u00B7 Apex Pro")}).catch(function(){
+   ok.disabled=false;exClose();A.toast(vidX?"Saved to Gallery \u00B7 Apex Pro folder":/^(png|jpg|gif)$/.test(exp.ext)?"Saved to Gallery \u00B7 Pictures/Apex Pro":"Saved to Downloads \u00B7 Apex Pro")}).catch(function(){
    ok.disabled=false;$("#exS").textContent=(b.size/1048576).toFixed(1)+" MB \u00B7 "+exp.ext.toUpperCase();
    if(SH&&uri){SH.share({title:nm,url:uri,dialogTitle:"Save / Share"}).catch(function(){});return}   /* native save refused -> share sheet as a fallback */
    A.toast("Could not save the "+noun)});
@@ -705,9 +706,9 @@ function capture(fps,sh,per,fin,tag){
    $("#exF").style.width=(i/n*100).toFixed(1)+"%";$("#exS").textContent=Math.round(i/n*100)+"%  \u00B7  "+W+"\u00D7"+H+" \u00B7 "+fps+"fps"}
   if(i>=n){exp.on=false;if(A.MD)A.MD.exEnd();$("#exS").textContent="Packing\u2026";Promise.resolve(fin(W,H,fps)).then(function(b){exDone(b,tag)}).catch(function(){exClose();A.toast("Export failed")});return}
   exp.raf=requestAnimationFrame(loop)})(t0)}
-function exFrame(){var M=E.M();if(!M)return;A.stop();var wh=projWH(),cv=document.createElement("canvas");cv.width=wh[0];cv.height=wh[1];
- try{drawFrame(cv.getContext("2d"),wh[0],wh[1],S.t||0)}catch(x){A.toast("Could not render the frame");return}
- cv.toBlob(function(b){if(!b){A.toast("Could not render the frame");return}exDone(b,"png")},"image/png")}
+function exFrame(){var M=E.M();if(!M)return;A.stop();var wh=ex4k?rwh(2160):projWH(),cv=document.createElement("canvas");cv.width=wh[0]-wh[0]%2;cv.height=wh[1]-wh[1]%2;
+ try{var cx=cv.getContext("2d");cx.imageSmoothingQuality="high";if(!exLL){cx.fillStyle="#000";cx.fillRect(0,0,cv.width,cv.height)}drawFrame(cx,cv.width,cv.height,S.t||0)}catch(x){A.toast("Could not render the frame");return}
+ cv.toBlob(function(b){if(!b){A.toast("Could not render the frame");return}exDone(b,exLL?"png":"jpg")},exLL?"image/png":"image/jpeg",.92)}
 function exSeq(){var P=[];capture(15,360,function(c){P.push(new Promise(function(r){c.canvas.toBlob(r,"image/png")}))},function(){
  return Promise.all(P).then(function(bs){return Promise.all(bs.map(function(b){return b.arrayBuffer()}))}).then(function(ab){var nm=exName();return zipBlob(ab.map(function(a,i){return {n:nm+"_"+String(i+1).padStart(4,"0")+".png",d:new Uint8Array(a)}}))})},"zip")}
 function exGif(){var F=[];capture(15,180,function(c,i,W,H){var d=c.getImageData(0,0,W,H).data,px=new Uint8Array(W*H),j,k=0;for(j=0;j<d.length;j+=4)px[k++]=36*(((d[j]+25)/51)|0)+6*(((d[j+1]+25)/51)|0)+(((d[j+2]+25)/51)|0);F.push(px)},function(W,H,fps){return gifBlob(F,W,H,fps)},"gif")}
@@ -725,11 +726,13 @@ var EXI={
  gif:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.600"/><text x="12" y="14.800" text-anchor="middle" font-size="7.400" font-weight="800" fill="currentColor" font-family="sans-serif">GIF</text></svg>',
  xml:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.500 8.500L6.500 11l3 2.500M14.500 8.500l3 2.500-3 2.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 16.500h18v1a3.500 3.500 0 01-3.500 3.500h-11A3.500 3.500 0 013 17.500z" fill="currentColor"/></svg>'};
 var exm=document.createElement("div");exm.className="scrim dlg";exm.id="exm";$("#app").appendChild(exm);
-var exPick="vid";
-function exOpts(){var g=rwh(180),s=rwh(360);return [["vid","Video","MP4 \u00B7 "+projWH().join("\u00D7")+" \u00B7 "+exFps()+"fps"],["png","Current Frame as PNG","at the playhead"],["seq","Image Sequence","PNG "+Math.min(s[0],s[1])+"p 15fps (ZIP)"],["gif","GIF",g[0]+"x"+g[1]+" 15fps"],["xml","XML","for workflow integrations"]]}
-function exmDraw(){exm.innerHTML='<div class="glass card-dlg"><h3>Export</h3><div class="exm-l">'+exOpts().map(function(o){return '<button type="button" class="exm-r'+(exPick===o[0]?" on":"")+'" data-k="'+o[0]+'"><i class="rd"></i>'+EXI[o[0]]+'<span class="exm-t"><b>'+o[1]+'</b><em>'+o[2]+'</em></span></button>'}).join("")+'</div><div class="pfoot"><button class="create" id="exmNo" type="button">Cancel</button><button class="create ready" id="exmGo" type="button">Export</button></div></div>'}
+var exPick="vid",ex4k=false,exLL=true;
+function exChips(){function c(k,t,on){return '<button type="button" class="exm-c'+(on?" on":"")+'" data-x="'+k+'">'+t+'</button>'}var p=projWH(),q=rwh(2160);return '<div class="exm-o"><div>'+c("p",p[0]+"\u00D7"+p[1],!ex4k)+c("k","4K  "+q[0]+"\u00D7"+q[1],ex4k)+'</div><div>'+c("l","Lossless PNG",exLL)+c("j","Smaller JPG",!exLL)+'</div></div>'}
+function exOpts(){var g=rwh(180),s=rwh(360);return [["vid","Video","MP4 \u00B7 "+projWH().join("\u00D7")+" \u00B7 "+exFps()+"fps"],["png","Current Frame as Image","at the playhead"],["seq","Image Sequence","PNG "+Math.min(s[0],s[1])+"p 15fps (ZIP)"],["gif","GIF",g[0]+"x"+g[1]+" 15fps"],["xml","XML","for workflow integrations"]]}
+function exmDraw(go){exm.innerHTML='<div class="glass card-dlg"><h3>Export</h3><div class="exm-l">'+exOpts().map(function(o){return '<button type="button" class="exm-r'+(exPick===o[0]?(go?" on go":" on"):"")+'" data-k="'+o[0]+'"><i class="rd"></i>'+EXI[o[0]]+'<span class="exm-t"><b>'+o[1]+'</b><em>'+o[2]+'</em></span></button>'+(o[0]==="png"&&exPick==="png"?exChips():"")}).join("")+'</div><div class="pfoot"><button class="create" id="exmNo" type="button">Cancel</button><button class="create ready" id="exmGo" type="button">Export</button></div></div>'}
 function exmClose(){exm.classList.remove("on")}
-exm.addEventListener("click",function(e){var r=e.target.closest(".exm-r");if(r){exPick=r.dataset.k;exmDraw();return}
+exm.addEventListener("click",function(e){var x=e.target.closest(".exm-c");if(x){var k=x.dataset.x;if(k==="p"||k==="k")ex4k=k==="k";else exLL=k==="l";exmDraw();return}
+ var r=e.target.closest(".exm-r");if(r){var nw=exPick!==r.dataset.k,top=$(".card-dlg",exm).scrollTop;exPick=r.dataset.k;exmDraw(nw);$(".card-dlg",exm).scrollTop=top;return}
  if(e.target.closest("#exmNo")||e.target===exm){exmClose();return}
  if(e.target.closest("#exmGo")){exmClose();({vid:startExport,png:exFrame,seq:exSeq,gif:exGif,xml:exXml})[exPick]()}});
 function exmOpen(){if(exp.on)return;exmDraw();exm.classList.add("on")}

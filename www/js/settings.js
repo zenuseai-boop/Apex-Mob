@@ -41,7 +41,6 @@ function render(){
   '<div class="ps-card"><div class="ps-s">Preview quality</div><div class="ps-g3">'+PQ.map(function(v){return '<button type="button" class="ps-c'+(v===(p.pq||"Auto")?" on":"")+'" data-pq="'+v+'">'+v+'</button>'}).join("")+'</div></div>'+
   '<div class="ps-card"><div class="ps-s">Grid</div><div class="ps-g3">'+GRC.map(function(q,k){return '<button type="button" class="ps-c'+((p.grid||[]).indexOf(q[0])>=0?" on":"")+'" data-gd="'+q[0]+'"'+(k===GRC.length-1&&GRC.length%3===1?' style="grid-column:1/-1"':'')+'>'+q[1]+'</button>'}).join("")+'</div></div>'+
  '</div>'+
- '<div class="ps-card"><div class="ps-s">Tool tab</div><div class="ps-row">'+'<button type="button" class="ps-c" data-dkr="1">'+IC.rst+'Edit switch</button></div></div>'+
  '<div class="ps-tgs">'+
   '<div class="ps-tg">'+IC.tag+'<span><b>Property labels</b><small>Show property labels on layers</small></span><button type="button" class="ps-sw2'+(labelsOff()?"":" on")+'" id="psLb" aria-label="Property labels"></button></div>'+
   '<div class="ps-tg">'+IC.lay+'<span><b>Auto Arrange text layers</b><small>Keep text layers organized</small></span><button type="button" class="ps-sw2'+(arOn()?" on":"")+'" id="psAr" aria-label="Auto Arrange text layers"></button></div>'+

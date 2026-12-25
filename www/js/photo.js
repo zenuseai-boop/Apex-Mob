@@ -133,7 +133,7 @@ cv.onpointermove=function(e){if(!P.has(e.pointerId)||!st)return;P.set(e.pointerI
  if(tool!=="move"){if(sel&&st.moved)stroke(st.last,p)}else if(sel){if(!st.moved){own();st.moved=true;st.from=mates().map(function(l){return{l:l,x:l.x,y:l.y}})}place(p.x-st.p0.x,p.y-st.p0.y);draw()}st.last=p};
 cv.onpointerup=cv.onpointercancel=function(e){P.delete(e.pointerId);if(!P.size){guide=[];draw();if(st&&(st.moved||st.size))props();if(st&&st.moved&&tool!=="move")layers();st=null}};
 addEventListener("resize",draw);
-addEventListener("popstate",function(){if(root.classList.contains("on")&&S.layers.indexOf("photo")<0){persist();close();root.classList.remove("on")}});
+addEventListener("popstate",function(){if(root.classList.contains("on")&&window.phLayers().indexOf("photo")<0){persist();close();root.classList.remove("on")}});
 
 /* effects */
 var FX=[["gray","B&W","grayscale(1)"],["sepia","Sepia","sepia(1)"],["vivid","Vivid","saturate(1.7) contrast(1.15)"],["warm","Warm","sepia(.35) saturate(1.4)"],["cool","Cool","hue-rotate(18deg) saturate(1.1) brightness(1.04)"],["fade","Fade","contrast(.8) brightness(1.12) saturate(.8)"],["inv","Invert","invert(1)"],["blur","Blur","blur(8px)"],["pix","Pixelate"],["vig","Vignette"],["noise","Grain"],["shadow","Shadow"],["glow","Glow"],["line","Outline"]],amt=100;
@@ -198,4 +198,48 @@ function img(u){return new Promise(function(ok,no){var i=new Image;i.onload=func
 document.addEventListener("visibilitychange",function(){if(document.hidden&&root.classList.contains("on"))persist()});
 window.ApexPhoto=function(p){close();pj=p?p.id:"ph"+Date.now();dirty=false;W=H=2160;L=[];sel=null;U=[];Re=[];MK={};root.classList.add("on");pushLayer("photo");fit();layers();
  if(p)db(function(s){s.get(p.pid||p.id).onsuccess=function(e){var d=e.target.result;if(!d)return say("Project data not found");Promise.all(d.L.map(function(l){return Promise.all([img(l.c),l.orig?img(l.orig):null]).then(function(a){l.c=a[0];if(a[1])l.orig=a[1];return l})})).then(function(ls){if(pj!==p.id)return;W=d.W;H=d.H;L=ls;uid=Math.max.apply(0,[uid].concat(ls.map(function(l){return l.id})));sel=L[L.length-1]||null;fit();layers()}).catch(function(){say("Could not open the project")})}})};
+
+/* ===== v49: mockup layout (top pills, right tool pill, layer dock, bottom tabs) ===== */
+(function(){
+function S_(d){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'}
+var P_={move:I.move,lasso:'<path d="M12 4c5 0 9 2.500 9 6s-4 6-9 6-9-2.500-9-6 4-6 9-6zM7 15c-2 1-2 3 0 3s2 2 0 3"/>',crop:'<path d="M6 2v16h16M2 6h16v16"/>',heal:'<rect x="2" y="9" width="20" height="7" rx="3.500" transform="rotate(-40 12 12)"/><path d="M11 12h.01M13 11h.01"/>',brush:I.brush,clone:'<path d="M9 11V6a3 3 0 0 1 6 0v5M5 17v-3h14v3zM5 21h14"/>',erase:'<path d="M4 15l10-10 6 6-8 8H8zM9 10l6 6M8 20h12"/>',shape:'<rect x="4" y="4" width="16" height="16" rx="3"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',pen:I.pen,drop:'<path d="M14 4l6 6-3 1-7 8-4 1 1-4 8-7z"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',tools:'<path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9M4 4l6 6"/>',adj:'<path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"/>',mask:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="4"/>',filt:'<circle cx="12" cy="8" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/>',fx:'<path d="M12 3l2 6 6 2-6 2-2 8-2-8-6-2 6-2z"/>'};
+var drop=false,top_=$p(".ph-top"),stage=$p("#phStage"),ly=$p("#phLy");
+function el(id,h){var d=document.createElement("div");d.id=id;d.innerHTML=h;return d}
+function b(a,h,c){return'<button type="button" class="'+(c||"phpp")+'" data-u="'+a+'">'+h+'</button>'}
+top_.innerHTML='<b id="phName">Untitled</b><div class="ptr"><button class="phpp ic" data-a="back" aria-label="Back">'+ic("back")+'</button>'+b("zoom","100%")+'<button class="phpp" data-a="undo">'+ic("undo")+'Undo</button><button class="phpp" data-a="redo">'+ic("redo")+'Redo</button>'+b("hist","History")+'<button class="phpp blue" data-a="export">Export</button></div>';
+var bar=el("phBar",["move","lasso","crop","heal","brush","clone","erase","shape","text","pen","drop"].map(function(n){return b("t-"+n,S_(P_[n]),"tl"+(/lasso|crop|heal|clone/.test(n)?" soon":"")+(n==="move"?" on":""))}).join("")+'<label class="tl sw2c"><input type="color" value="'+col+'"></label>');
+var badge=el("phBadge",""),dock=el("phDock",'<button type="button" class="hd" data-u="min" aria-label="Collapse"></button><div class="dh"><b>Layers <em id="phN"></em></b>'+b("add",S_('<path d="M12 5v14M5 12h14"/>'),"mi")+b("del",ic("trash"),"mi")+'</div><div class="pchips">'+b("img","+ Add Photo")+b("blend","Blend")+b("opa","Opacity")+b("mask","Mask")+b("lock","Lock")+'</div>');
+var tabs=el("phTabs",[["layers","Layers"],["tools","Tools"],["adj","Adjust"],["mask","Masks"],["filt","Filters"],["trf","Transform"],["fx","FX"]].map(function(t){return b("n-"+t[0],S_(P_[t[0]==="trf"?"crop":t[0]])+'<span>'+t[1]+'</span>',"tb"+(t[0]==="layers"?" on":""))}).join(""));
+stage.appendChild(bar);stage.appendChild(badge);dock.appendChild(ly);root.appendChild(dock);root.appendChild(tabs);
+O.side=false;O.hide=false;root.classList.remove("side","notool");
+function info(){var n={"source-over":"Normal"};badge.style.display=tool==="brush"||tool==="erase"?"block":"none";badge.textContent=(tool==="erase"?"Eraser: ":"Brush: ")+bs+"px";
+ $p('[data-u=zoom]').textContent=Math.round(V.z*100)+"%";$p("#phN").textContent="("+L.length+")";
+ var c=dock.querySelector(".pchips");c.querySelector('[data-u=blend]').textContent="Blend: "+(sel?n[sel.bm]||sel.bm:"Normal");c.querySelector('[data-u=opa]').textContent="Opacity: "+Math.round(sel?sel.o*100:100)+"%";c.querySelector('[data-u=lock]').textContent=sel&&sel.lk?"Unlock":"Lock"}
+var ly0=layers;layers=function(){ly0();info()};var dr0=draw;draw=function(){dr0();info()};
+function act(t){bar.querySelectorAll(".tl").forEach(function(x){x.classList.toggle("on",x.dataset.u==="t-"+t)})}
+function need_(){if(!sel)say("Select a layer first");return sel}
+root.addEventListener("click",function(e){var x=e.target.closest("[data-u]");if(!x)return;var u=x.dataset.u;
+ if(u.slice(0,2)==="t-"){var t=u.slice(2);if(x.classList.contains("soon"))return say("Coming in part 2");drop=t==="drop";act(t);if(!drop){pick(t);if(t==="shape"||t==="text")act(tool)}else close();return info()}
+ if(u.slice(0,2)==="n-"){var k=u.slice(2);tabs.querySelectorAll(".tb").forEach(function(q){q.classList.toggle("on",q===x)});close();root.classList.toggle("trf",k==="trf");
+  if(k==="layers")dock.classList.remove("min");if(k==="tools")bar.classList.toggle("off");if(k==="adj")adjust();if(k==="mask")cutSheet();if(k==="filt"||k==="fx")fxSheet();if(k==="trf"){need_();props()}return draw()}
+ if(u==="min"){dock.classList.toggle("min");return draw()}
+ if(u==="zoom")return fit();
+ if(u==="img")return file.click();
+ if(u==="add"){save();add(mk(W,H),"Layer "+(L.length+1),{paint:true});return}
+ if(u==="hist"){if(!U.length)return say("No history yet");return open('<div class="ph-row">'+U.map(function(s,i){return b("h-"+i,"Step "+(i+1),"ph-b")}).reverse().join("")+'</div>')}
+ if(u.slice(0,2)==="h-"){var i=+u.slice(2);while(U.length>i){Re.push(snap());load(U.pop())}return close()}
+ if(!need_())return;
+ if(u==="del"){save();var s=snapSel(sel);L.splice(L.indexOf(s),1);sel=null;layers();draw()}
+ if(u==="blend"||u==="opa")adjust();
+ if(u==="mask")cutSheet();
+ if(u==="lock"){own();sel.lk=!sel.lk;layers()}});
+bar.querySelector("input").oninput=function(e){col=e.target.value};
+$p("#phBrush").addEventListener("input",info);
+cv.addEventListener("pointerdown",function(e){var q=pos(e);
+ if(drop){e.stopImmediatePropagation();var d=cv.width/view().r.width,c=g.getImageData(q.x*d,q.y*d,1,1).data;col="#"+[0,1,2].map(function(i){return(c[i]+256).toString(16).slice(1)}).join("");bar.querySelector("input").value=col;$p("#phBrush input[type=color]").value=col;say("Color "+col);return}
+ if(sel&&sel.lk&&/move|brush|erase|pen/.test(tool)){e.stopImmediatePropagation();say("Layer is locked")}},true);
+var ap=window.ApexPhoto;window.ApexPhoto=function(p){ap(p);$p("#phName").textContent=(p&&p.name)||"Untitled";dock.classList.remove("min");info()};
+info();
+})();
 })();

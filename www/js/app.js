@@ -22,6 +22,7 @@ var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on")
 
 /* ---------- history / layers (Android back) ---------- */
 function pushLayer(n){S.layers.push(n);history.pushState({l:n},"")}
+window.pushLayer=pushLayer;window.phLayers=function(){return S.layers};
 window.addEventListener("popstate",function(){if(S.layers[S.layers.length-1]==="editor"&&window.AX&&AX.E&&AX.E.backStep&&AX.E.backStep()){history.pushState({l:"editor"},"");return}var n=S.layers.pop();if(n==="panel")hidePanel();else if(n==="settings")hideSet();else if(n==="editor")hideEditor()});
 
 /* ---------- home ---------- */
@@ -74,14 +75,13 @@ $("#btnAll").onclick=function(){var g=$("#grid");g.scrollTo({top:0,behavior:"smo
 function arOn(){try{return localStorage.getItem("apexcut.autoArrange")!=="0"}catch(e){return true}}
 function lbOff(){try{return localStorage.getItem("apex-nolabels")==="1"}catch(e){return false}}
 function vtOn(){return !!(window.AX&&AX.DOCK&&AX.DOCK.isVert())}
-function syncSet(){$("#setVt").classList.toggle("on",vtOn());$("#setAr").classList.toggle("on",arOn());$("#setLb").classList.toggle("on",!lbOff())}
+function syncSet(){$("#setAr").classList.toggle("on",arOn());$("#setLb").classList.toggle("on",!lbOff())}
 function showSet(){syncSet();$("#setScrim").classList.add("on")}
 function hideSet(){$("#setScrim").classList.remove("on")}
 $("#btnSettings").onclick=function(){showSet();pushLayer("settings")};
 $("#setX").onclick=function(){history.back()};
 $("#setScrim").addEventListener("click",function(e){if(e.target===this)history.back()});
 $("#setAr").onclick=function(){try{localStorage.setItem("apexcut.autoArrange",arOn()?"0":"1")}catch(e){}syncSet()};
-$("#setVt").onclick=function(){if(AX.DOCK)AX.DOCK.setVert(!vtOn());syncSet()};
 $("#setLb").onclick=function(){var off=!lbOff();document.body.classList.toggle("nolabels",off);try{localStorage.setItem("apex-nolabels",off?"1":"0")}catch(e){}syncSet()};
 
 /* ---------- new project panel ---------- */
@@ -157,7 +157,7 @@ function checkHit(a,b){
 var LINS=null,RINE=null,MKLE=null;
 function placeT(){var t=S.t;if(!LINS){LINS=$("#tl").getElementsByClassName("lin");RINE=$("#rin");MKLE=$("#mkl")}
  for(var i=0;i<LINS.length;i++)LINS[i].style.setProperty("--t",t);RINE.style.setProperty("--t",t);MKLE.style.setProperty("--t",t)}
-function setT(v){var pv=S.t;S.t=Math.max(0,Math.min(600,v));placeT();$("#bubble").textContent=fmt(S.t);checkHit(pv,S.t);if(window.AX&&AX.onT)AX.onT()}
+function setT(v){var pv=S.t;S.t=Math.max(0,Math.min(600,v));placeT();var bb=$("#bubble"),bs=fmt(S.t);if(bb.textContent!==bs)bb.textContent=bs;checkHit(pv,S.t);if(window.AX&&AX.onT)AX.onT()}
 function fitCanvas(){
  if(!S.cur)return;var st=$("#stage"),c=$("#canvas"),r=ratioOf(S.cur),w=st.clientWidth,h=st.clientHeight;
  var cw=w,ch=w*r[1]/r[0];if(ch>h){ch=h;cw=h*r[0]/r[1]}
