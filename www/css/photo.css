@@ -56,3 +56,34 @@ html[data-ui="light"] #photo :is(.ph-b:not(.on),.ph-i,.fxc,#phLy,#phCtl,#phSheet
 html[data-ui="light"] #photo.side #phFan{background:#fff}html[data-ui="light"] #photo.side #phFan .it.on{background:#101114}html[data-ui="light"] #photo.side #phFan .it.on .ico{color:#fff}
 html[data-ui="light"] #photo input[type=range]{background:linear-gradient(90deg,var(--accent-c1) var(--f,50%),#0000001f var(--f,50%))}
 html[data-ui="light"] .pc{background:linear-gradient(90deg,#fff 30%,#fff0 75%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--hc) 24%,#fff) 0 1.4rem,color-mix(in srgb,var(--hc) 9%,#fff) 1.4rem 2.8rem)}
+
+/* ===== v49 mockup layout ===== */
+#photo{--pl:#232836;--ln:#ffffff1c;--rm:var(--grim,inset 0 0 0 1px #ffffff40);background:#111319}
+#photo .ph-top{display:block;text-align:center;padding:calc(1.6rem + env(safe-area-inset-top,0px)) 1.6rem 1.8rem;background:#1b1f2b}
+#phName{display:block;font-size:3.2rem;margin-bottom:1.8rem}.ph-top .ptr{display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+#photo .phpp{height:7rem;padding:0 2rem;border-radius:2rem;background:var(--pl);box-shadow:var(--rm);font-size:2.8rem;display:flex;align-items:center;gap:1rem;white-space:nowrap;flex:none}
+#photo .phpp .ico{width:3.6rem;height:3.6rem}#photo .phpp.ic{padding:0 1.4rem}
+#photo .blue,#photo .tl.on,#photo .tb.on{background:linear-gradient(150deg,#3aa0ff,#0a6cf5);box-shadow:var(--rm)}
+#phCv{right:12rem!important;left:1.6rem!important;width:calc(100% - 13.6rem)!important}
+#phFan{display:none}
+#phBar{position:absolute;right:1.6rem;top:1rem;bottom:1rem;width:9rem;display:flex;flex-direction:column;gap:1rem;overflow-y:auto;scrollbar-width:none;transition:transform .25s}
+#phBar.off{transform:translateX(13rem)}
+#photo .tl{flex:none;width:9rem;height:7.6rem;border-radius:3.6rem;background:var(--pl);box-shadow:var(--rm);display:grid;place-items:center}
+#phBar svg{width:4.6rem;height:4.6rem}#photo .tl.soon{opacity:.4}
+.sw2c input{width:5rem;height:5rem;border:0;padding:0;background:none}
+#phBadge{display:none;position:absolute;left:3.4rem;top:2rem;padding:1.4rem 2.2rem;border-radius:2rem;background:#232836ee;font-size:2.8rem;pointer-events:none}
+#phBrush{right:14rem!important}
+#phDock{background:#1b1f2b;border-radius:4rem 4rem 0 0;border-top:1px solid var(--ln);display:flex;flex-direction:column;height:62rem;max-height:40vh;transition:height .25s}
+#phDock.min{height:12rem}#phDock.min .pchips,#phDock.min #phLy{display:none}
+#photo .hd{width:100%;height:3.4rem;flex:none;display:grid;place-items:center}.hd::after{content:"";width:9rem;height:1rem;border-radius:1rem;background:#ffffff38}
+.dh{display:flex;align-items:center;gap:1.6rem;padding:0 2.6rem 1.4rem;font-size:3rem}.dh b{flex:1;text-transform:uppercase}.dh em{font-style:normal;opacity:.55}
+#photo .mi{width:7rem;height:6rem;display:grid;place-items:center}.mi svg{width:4.4rem;height:4.4rem}
+.pchips{display:flex;gap:1.4rem;padding:1.2rem 2.6rem;overflow-x:auto;flex:none;border-block:1px solid var(--ln);scrollbar-width:none}
+#photo #phDock #phLy{position:static;width:auto;max-height:none;flex:1;min-height:0;overflow:auto;background:none;border:0;border-radius:0;padding:0}
+#phLy .ly-h{display:none}#phLy .ly{margin:0;padding:0;border:0;border-bottom:1px solid var(--ln);border-radius:0;gap:0;background:none}
+#phLy .ly.on{background:#2a5aa533}#phLy .pc{width:100%;min-height:8.6rem;border:0;border-left:1rem solid var(--hc);border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;gap:2rem;padding:0 2rem}
+#phLy .pc small{display:none}#phLy .la{width:100%;justify-content:flex-end;padding:1rem 2rem}
+#phTabs{display:flex;gap:1.6rem;overflow-x:auto;scrollbar-width:none;padding:1.6rem 2rem calc(1.6rem + env(safe-area-inset-bottom,0px));background:#1b1f2b;border-top:1px solid var(--ln)}
+#photo .tb{flex:none;min-width:12rem;height:10rem;border-radius:5rem;padding:0 1.6rem;background:var(--pl);box-shadow:var(--rm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;font-size:2.3rem}
+.tb svg{width:4.4rem;height:4.4rem}
+#photo:not(.trf) #phCtl{display:none}#photo.trf #phCtl{display:block;right:13rem}

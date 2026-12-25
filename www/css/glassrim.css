@@ -1,0 +1,112 @@
+/* v43: no blur -> solid surfaces with a thin rim; bright rim on blue controls */
+:root{--rimx:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08);--rimb:inset 0 0 0 .24rem rgba(170,224,255,.95),inset 0 .5rem .9rem rgba(255,255,255,.45),0 0 1.6rem rgba(70,165,255,.45)}
+
+/* solid surfaces (dark theme) */
+html:not([data-ui="light"]) .tfh{--tf-bg:#161b26;--tf-menu:#1a202c;--tf-chip:#242b39;--tf-chip-on:#333c4e;--tf-ln:rgba(255,255,255,.34)}
+html:not([data-ui="light"]) body :is(.glass.mp,.glass.xp,.gmenu,.toast,.setpanel,.cpw-hex){background-color:#171c27!important;box-shadow:var(--rimx)!important}
+html:not([data-ui="light"]) body .tfh-bg{background:#161b26!important}
+html:not([data-ui="light"]) body .fp-ttl{text-shadow:none}
+
+/* rim on neutral glass controls */
+body :is(.tfh-bk,.tfh-axb,.pp-k,.pn-t,.pn-click,.pn-w,.pfw,.pn-pad,.pn-tools,.fp-cat,.fp-pv,.fp-tab,.ap-tabs,.mp-tabs,.gep-tabs,.gmenu.d3p .d3p-seg button){box-shadow:var(--rimx)!important;border-color:transparent!important}
+html:not([data-ui="light"]) body :is(.pp-k,.pn-t,.pn-click,.pn-w,.pn-pad){background-color:#222937}
+
+/* bright rim on blue controls (the add / transform switch is excluded) */
+body :is(.bbtn:not(.fab):not(.play),#edExport,.create.ready,.fadd,.cpw-add,.ap-go,.ap-imp,.mp-pb.on,.sw2.on,.ps-sw2.on,.pp-k.on,.kfd.ez,.eye.sel,.d3b.on,.cl-btn.pri,.m3-b.on,.trkh .tp-b.on,.fxh-tg.on,.ws3-fl,.ms-count,.bn-knob,.xc.on,.rt.sel){box-shadow:var(--rimb)!important;border-color:transparent!important}
+
+/* selected tool = glossy blue orb (same finish as the panel orb) */
+body :is(.pn-t.on,.pn-w.on,.pfw.on,.pn-click.on,#toolPill>button.on,.ws3-b.cur,.gmenu button.cur){background:radial-gradient(75% 70% at 32% 24%,rgba(190,235,255,.95),rgba(110,195,255,.5) 34%,rgba(40,130,255,0) 70%),radial-gradient(#2f9bff,#1a74ff 55%,#0b4fd6)!important;color:#fff!important;box-shadow:var(--rimb)!important}
+
+/* add media / transform switch: capsule with a selected pill, blue icon, no label */
+html body #editor #tools #btnAdd{width:16rem!important;height:13.6rem!important;border-radius:99px!important;background:#1b2130!important;box-shadow:var(--rimx)!important;border:0!important}
+html body #editor #tools #btnAdd::before{content:""!important;position:absolute;inset:1rem!important;width:auto!important;height:auto!important;border:0!important;border-radius:99px;background:#2d3545!important;box-shadow:none!important;opacity:1!important;transform:none!important}
+html body #editor #tools #btnAdd::after{content:none!important}
+html body #editor #btnAdd svg{top:calc(50% - 3.6rem)!important;left:calc(50% - 3.6rem)!important;width:7.2rem!important;height:7.2rem!important;color:#2ea8ff;z-index:1}
+
+/* smaller play button + duration ring */
+html body #editor .ctrl .mid #btnPlay{width:9.2rem!important;height:9.2rem!important}
+html body #btnPlay>svg:not(.ring){width:3.8rem;height:3.8rem}
+
+/* liquid tab droplet: no rim */
+.lq-host{position:relative}
+.lq-host>button{position:relative}
+.lq-host>button.lq-on{background:none!important;box-shadow:none!important;border-color:transparent!important;color:transparent!important}
+.lq-host>button.lq-on>*{visibility:hidden}
+.lq-host>.tfh-sel,.lq-host>.ap-pill{display:none!important}
+.lq{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:hidden;border-radius:99px;background:linear-gradient(100deg,#37a2ff,#0a6cf5);box-shadow:0 .9rem 2.4rem rgba(0,20,80,.45);will-change:transform}
+.lq>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:inherit;gap:1rem;color:#fff;font-weight:800;white-space:nowrap}
+.lq>span svg{width:5rem;height:5rem}
+.lq,.lq>span{font-style:normal}.lq>span{background:none!important;box-shadow:none!important;border:0!important;color:#fff!important;margin:0!important;transform-origin:50% 50%}.lq>span svg{width:auto;height:auto;max-width:5rem;min-width:4.4rem}
+html:not([data-ui="light"]) body :is(.fxpg,.ap,.np,.xs,.setpanel,.lyrbar,.penfly,.pnh-fan,.tfh-mn){background-color:#0f1420!important}html:not([data-ui="light"]) body :is(.lyrbar,.penfly,.tfh-mn){background-color:#1a202c!important;box-shadow:var(--rimx)!important}
+body :is(.xp-addfx,.ap-pvadd,#xpAdd,.gep-apply,.ws3-b.cur){box-shadow:var(--rimb)!important;border-color:transparent!important}
+html body :is(#pnh,#fxh) :is(.pn-w.on,.pfw.on,.pn-t.on){background:radial-gradient(75% 70% at 32% 24%,rgba(190,235,255,.95),rgba(110,195,255,.5) 34%,rgba(40,130,255,0) 70%),radial-gradient(#2f9bff,#1a74ff 55%,#0b4fd6)!important;box-shadow:var(--rimb)!important;border-color:transparent!important}
+
+/* v44: layer eye tab follows the layer tag colour (solid + rim) */
+html body .sec .lane .tab .eye.tg,html body .sec .lane .tab .eye.tg.sel{background:var(--lc)!important;border:0!important;box-shadow:inset 0 0 0 .24rem rgba(255,255,255,.6),inset 0 .5rem .9rem rgba(255,255,255,.35),0 0 1.4rem var(--lc)!important}
+html body .tab .eye.tg::before{display:none}
+html body .tab .eye.tg svg{filter:drop-shadow(0 .2rem .3rem rgba(0,0,0,.65))!important}
+/* 3D layer button: solid with rim */
+html:not([data-ui="light"]) body .tab .d3b:not(.on){background:#252c3b!important;border:0!important;box-shadow:var(--rimx),inset 0 0 0 .2rem rgba(255,255,255,.22)!important}
+/* home tab bar: liquid droplet replaces the old knob */
+.bn-pill .bn-knob{display:none}
+.bn-pill .lq>span svg{width:7rem;height:7rem;min-width:0;max-width:none}
+.bn-pill .lq>span .f{fill:currentColor}
+
+/* v45: panels close on an ease-out that starts moving at once */
+.tfh .tfh-sh{transition:transform .46s cubic-bezier(.32,.72,0,1)}
+.tfh.on .tfh-sh{transition:transform .62s cubic-bezier(.2,1,.3,1)}
+/* tool tab: icon + one-line label, centred as a block */
+html body #editor #tools #toolPill>button{justify-content:center!important;gap:1.2rem!important;width:13.4rem!important}
+html body #editor #tools #toolPill>button svg{width:5.4rem;height:5.4rem;flex:none}
+html body #editor #tools #toolPill>button::after{content:attr(data-s)!important;white-space:nowrap!important;height:auto!important;line-height:1.2!important;font-size:2.5rem!important}
+/* image export options */
+.exm-o{display:flex;flex-direction:column;gap:1.6rem}
+.exm-o>div{display:flex;gap:1.6rem}
+.exm-c{flex:1;height:9.6rem;border-radius:3.2rem;font-size:3.2rem;font-weight:700;color:#fff;background:#252c3b;box-shadow:var(--rimx)}
+.exm-c.on{background:var(--grad);box-shadow:var(--rimb)}
+
+/* v46: row grip (right edge) - the only handle that reorders rows */
+.sec .lane .rgrip{position:absolute;right:.8rem;top:0;width:6.4rem;padding:0;border:0;border-radius:2rem;background:#252c3b;box-shadow:var(--rimx);z-index:6;touch-action:none;display:grid;place-items:center}
+.rgrip i{width:3rem;height:5rem;background:radial-gradient(circle,#c3ccda 44%,transparent 52%) 0 0/1.5rem 1.667rem}
+.sec.rsort .lane{transition:transform .18s cubic-bezier(.2,.9,.3,1)}
+.sec.rsort .lane.rdrag{transition:none;z-index:30;filter:brightness(1.25)}
+.sec .lane.rdrag .rgrip{background:var(--grad);box-shadow:var(--rimb)}
+.sec .lane.rdrag .rgrip i{filter:brightness(2)}
+
+/* ===== v47: glass rim ===== */
+:root{--grim:inset 0 0 0 .14rem rgba(255,255,255,.26),inset .2rem .34rem .24rem -.06rem rgba(255,255,255,.82),inset -.2rem -.3rem .28rem -.08rem rgba(255,255,255,.48)}
+
+/* layer eye tab: unselected = solid neutral (no see-through, no tag colour) */
+html body .sec .lane .tab .eye:not(.sel):not(#_a){opacity:1!important;background:#2b3344!important;border:0!important;box-shadow:var(--grim)!important}
+html[data-ui="light"] body .sec .lane .tab .eye:not(.sel):not(#_a){background:#c9ced9!important;color:#1b2130!important}
+html body .sec .lane .tab .eye.hid:not(#_a){opacity:1!important}
+html body .sec .lane .tab .eye.hid svg{opacity:.55}
+/* selected: tag colour when the layer has one, theme blue otherwise */
+html body .sec .lane .tab .eye.sel:not(#_a):not(#_b){border:0!important;box-shadow:var(--grim)!important}
+
+/* every blue switch / selected button: old rims and glows off, glass rim on */
+html body :is(.bbtn:not(.fab):not(.play),#edExport,.create.ready,#panel .create,#ratios .rt.sel,.rt.sel,.fadd,.cpw-add,.ap-go,.ap-imp,.ap-pvadd,.ap-t.on .ap-n,
+ .xp-addfx,#xpAdd,.gep-apply,.gep-tab.is-active,.gep-ib.on,.cl-btn.pri,.mp-pb.on:not(.sw),.mp-tabs button.on,.ax.on,.sw2.on,.ps-sw2.on,.d3f.is3 .ps-sw2,.ps-c.on,.xc.on,
+ .pp-k.on,.kfd.ez,.d3b.on,.gpill button.on,#toolPill>button.on,.m3-b.on,.bg-b.on,.exm-c.on,.pn-t.on,.pn-w.on,.pfw.on,.pn-click.on,.pnh-mp.on,
+ .fp-tabs button.on,.fp-gt button.on,.tfh-mi.on,.tfh-sel,.gmenu button.cur,.d3p-au.on,.trkh .tp-b.on,.trkh .tp-ck.on i,.trkh .tp-an button.run,
+ #fxh .fxh-tg.on,#fxh .fxh-pop button.on,.ws3-b.cur,.ws3-fl,.ms-count,.bn-knob,.lq):not(#_a):not(#_b){border-color:transparent!important;box-shadow:var(--grim)!important}
+/* bottom-right add / transform switch */
+html body #editor #tools #btnAdd:not(#_a){border:0!important;box-shadow:var(--grim)!important}
+
+/* ===== v48: export panel - glass rim + radio orb ===== */
+#exm .card-dlg,#exm .exm-r,#exm .exm-c,#exm .create{border:0!important;box-shadow:var(--grim)!important}
+html:not([data-ui="light"]) #exm .exm-r.on{box-shadow:var(--grim),inset 0 0 4rem rgba(70,160,255,.22),0 0 2.2rem rgba(40,130,255,.28)!important}
+#exm .exm-r .rd{width:7.4rem;height:7.4rem;border:0;box-sizing:border-box;background:radial-gradient(circle,rgba(0,0,0,.34) 0 52%,rgba(255,255,255,.1) 72%);
+ box-shadow:inset 0 0 0 .4rem rgba(255,255,255,.2),inset .2rem .34rem .24rem -.06rem rgba(255,255,255,.7),inset -.2rem -.3rem .28rem -.08rem rgba(255,255,255,.4),inset 0 .7rem 1rem rgba(0,0,0,.35)}
+#exm .exm-r.on .rd{background:radial-gradient(circle at 34% 24%,#e4f6ff 0,#7ccaff 14%,var(--accent-c1,#1e88ff) 46%,#0a58e6 76%,#06389f 100%)!important;
+ box-shadow:var(--grim),inset 0 -.8rem 1.2rem rgba(140,220,255,.55),0 0 0 .55rem rgba(70,160,255,.26),0 .5rem 2.2rem rgba(30,130,255,.75);animation:exOrb 2.4s ease-in-out infinite}
+#exm .exm-r.on .rd::after{content:"";position:absolute;inset:2.3rem;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 55%,#cfe4ff);box-shadow:0 .35rem .7rem rgba(0,30,110,.55)}
+#exm .exm-r .rd::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;border:.35rem solid #7cc4ff}
+#exm .exm-r.go .rd{animation:exPop .42s cubic-bezier(.3,1.7,.5,1),exOrb 2.4s .42s ease-in-out infinite}
+#exm .exm-r.go .rd::after{animation:exDot .38s .06s cubic-bezier(.3,1.8,.5,1) backwards}
+#exm .exm-r.go .rd::before{animation:exRing .6s ease-out}
+@keyframes exPop{from{transform:scale(.6)}}
+@keyframes exDot{from{transform:scale(0)}}
+@keyframes exRing{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
+@keyframes exOrb{50%{box-shadow:var(--grim),inset 0 -.8rem 1.2rem rgba(140,220,255,.7),0 0 0 .9rem rgba(70,160,255,.16),0 .5rem 3rem rgba(30,130,255,.95)}}
+@media (prefers-reduced-motion:reduce){#exm .exm-r .rd,#exm .exm-r .rd::before,#exm .exm-r .rd::after{animation:none!important}}

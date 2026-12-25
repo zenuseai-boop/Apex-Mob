@@ -1,0 +1,46 @@
+/* smoother on phones: no live blur inside the editor */
+#editor *,#editor *::before,#editor *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.sec .clip{contain:layout style}
+/* faint track strip under every layer */
+.sec .lane{background:rgba(var(--focus-rgb),.055);border-top:.9rem solid transparent;background-clip:padding-box}
+.sec .lane button.tw{display:none!important}
+/* bottom tab */
+#editor #tools{margin:0!important;padding:0!important;max-width:none!important;position:absolute!important;left:2rem!important;right:2rem!important;top:auto!important;bottom:calc(2rem + env(safe-area-inset-bottom,0px))!important;width:auto!important;height:16rem!important;display:flex!important;align-items:center;gap:1.4rem;transform:translateY(var(--ty,0px));z-index:20}
+#editor #tools.mv{visibility:hidden}
+#editor #tools #btnAdd{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;right:auto!important;margin:0!important;flex:none;width:13.6rem!important;height:13.6rem!important;border-radius:50%!important;touch-action:none;background:var(--grad)!important}
+#editor #btnAdd::before{content:none}
+#editor #btnAdd svg{position:absolute;left:calc(50% - 3.2rem);top:2.2rem;width:6.4rem;height:6.4rem;margin:0}
+#editor #btnAdd::after{content:attr(aria-label);position:absolute;left:0;right:0;top:auto;bottom:1.9rem;width:auto;height:auto;background:none;border:0;box-shadow:none;text-align:center;font-size:2.2rem;font-weight:700;color:#fff}
+#tabWrap{position:relative;flex:1;min-width:0;height:13.6rem}
+#tabWrap::before,#tabWrap::after{content:"";position:absolute;top:2px;bottom:2px;width:10rem;pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+#tabWrap::before{left:2px;border-radius:99px 0 0 99px;background:linear-gradient(90deg,#1d2433 30%,#1d243300)}
+#tabWrap::after{right:2px;border-radius:0 99px 99px 0;background:linear-gradient(270deg,#1d2433 30%,#1d243300)}
+#tabWrap.fl::before,#tabWrap.fr::after{opacity:1}
+#editor #tools #toolPill{position:static!important;width:100%!important;height:13.6rem!important;box-sizing:border-box;display:flex!important;gap:.6rem!important;padding:0 1.5rem!important;overflow-x:auto!important;overflow-y:hidden!important;opacity:1!important;transform:none!important;pointer-events:auto!important;background:#1b2130;border-radius:99px!important;clip-path:none!important;scrollbar-width:none;touch-action:pan-x}
+#editor #toolPill>button{flex:none!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1rem;width:14rem!important;height:100%!important;background:none;border:0;border-radius:0;box-shadow:none;opacity:1!important;transform:none!important;color:#fff;padding:0!important}
+#editor #toolPill>button svg{position:static;width:5.6rem;height:5.6rem}
+#editor #toolPill>button::after{content:attr(aria-label);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:2.4rem;font-weight:600}
+/* compact capsules that hug their icons */
+#editor .ctrl .grp:not(.mid){display:flex;flex:none;align-items:center;justify-content:center;gap:0;height:8.4rem;padding:0 1rem;margin:0;background:#1b2130;border-radius:99px}
+#editor .ctrl .grp:not(.mid) .ib{width:7rem;height:8.4rem;margin:0;padding:0;display:grid;place-items:center}
+#editor .ctrl .grp:not(.mid) .ib svg{width:4.6rem;height:4.6rem}
+.ctrl .grp .sep{display:none}
+/* plain prev / next, play inside its tick ring (no rim) */
+.ctrl .mid .nbtn{background:none!important;border:0!important;box-shadow:none!important}
+.ctrl .mid .nbtn::before,.ctrl .mid .nbtn::after{display:none}
+#editor .ctrl .mid #btnPlay{position:relative;width:11rem;height:11rem;padding:0;border:0!important;border-radius:50%;box-shadow:none!important;background:radial-gradient(closest-side,#1b2130 70%,#0000 72%)!important}
+#btnPlay::before,#btnPlay::after{display:none}
+#btnPlay .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:none}
+#btnPlay .ring line{stroke:#4a5263;stroke-width:2.6;stroke-linecap:round}
+#btnPlay .ring line.on{stroke:var(--accent-c1)}
+/* start at the first tool; long names wrap instead of being cut */
+#editor #tools #toolPill{justify-content:flex-start!important}
+#editor #tools #toolPill>button::after{white-space:normal;line-height:1.1;text-align:center;height:5.2rem;font-size:2.3rem}
+#editor #tools #toolPill>button{gap:.6rem}
+#editor #tools #toolPill{scroll-snap-type:none!important}
+/* Export pill shrinks into the round 3-dot button for any selected layer */
+#editor #edExport{width:22rem!important;padding:0!important;border-radius:99px!important;overflow:hidden;transition:width .34s cubic-bezier(.2,.9,.3,1),transform 66ms ease!important}
+#editor #edExport::after{content:"Export";position:absolute;inset:0;display:grid;place-items:center;width:auto;height:auto;background:none;white-space:nowrap;font-size:3.8rem;font-weight:700;transition:opacity .2s ease .1s,transform .34s cubic-bezier(.2,.9,.3,1)}
+#editor #edExport svg.i-a{opacity:0!important}
+#editor.dsel #edExport,#editor.txsel #edExport{width:8.8rem!important}
+#editor.dsel #edExport::after,#editor.txsel #edExport::after{opacity:0;transform:scale(.4);transition-delay:0s}

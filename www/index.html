@@ -46,7 +46,6 @@ background:linear-gradient(90deg,rgba(40,70,150,.34),rgba(30,45,90,.55));border:
 <link rel="stylesheet" href="css/light.css">
 <link rel="stylesheet" href="css/tint.css">
 <link rel="stylesheet" href="css/newproject.css">
-<link rel="stylesheet" href="css/dock.css">
 <link rel="stylesheet" href="css/tfhud.css">
 <link rel="stylesheet" href="css/endfade.css">
 <link rel="stylesheet" href="css/pscompact.css">
@@ -59,9 +58,11 @@ background:linear-gradient(90deg,rgba(40,70,150,.34),rgba(30,45,90,.55));border:
 <link rel="stylesheet" href="css/ws3d.css">
 <link rel="stylesheet" href="css/camera.css">
 <link rel="stylesheet" href="css/trkpanel.css">
-<link rel="stylesheet" href="css/fan.css">
 <link rel="stylesheet" href="css/fxhud.css">
 <link rel="stylesheet" href="css/clipcard.css">
+<link rel="stylesheet" href="css/tabs.css">
+<link rel="stylesheet" href="css/rim.css">
+  <link rel="stylesheet" href="css/glassrim.css">
 </head>
 <body>
 <div id="axsplash"><svg class="ax-tr" viewBox="660 42 225 210" preserveAspectRatio="xMaxYMin meet"><defs><linearGradient id="axgt" gradientUnits="userSpaceOnUse" x1="880" y1="230" x2="690" y2="60"><stop offset="0" stop-color="rgb(1,18,50)"/><stop offset="1" stop-color="rgb(2,28,72)"/></linearGradient></defs><path d="M668,0C664,70 690,130 745,175 790,208 840,226 930,240L930,0Z" fill="url(#axgt)"/></svg><svg class="ax-bot" viewBox="141 1290 742 188" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="axgbl" gradientUnits="userSpaceOnUse" x1="145" y1="1470" x2="270" y2="1400"><stop offset="0" stop-color="rgb(1,20,52)"/><stop offset="1" stop-color="rgb(1,22,60)"/></linearGradient><linearGradient id="axgbr" gradientUnits="userSpaceOnUse" x1="880" y1="1470" x2="720" y2="1400"><stop offset="0" stop-color="rgb(1,22,64)"/><stop offset="1" stop-color="rgb(1,29,90)"/></linearGradient></defs><path d="M100,1322C190,1326 262,1385 283,1478L283,1520 100,1520Z" fill="url(#axgbl)"/><path d="M930,1322C820,1326 726,1380 700,1440 692,1456 686,1468 682,1480L682,1520 930,1520Z" fill="url(#axgbr)"/></svg>
@@ -354,7 +355,7 @@ if(has)setTimeout(end,2200)})();</script>
         <button data-tool="style"><svg><use href="#i-brush"/></svg></button>
         <button data-tool="adjust"><svg><use href="#i-adjust"/></svg></button>
       </div>
-      <button class="bbtn fab" id="btnAdd"><svg class="f-star"><use href="#i-star"/></svg><svg class="f-tf"><use href="#i-movetf"/></svg></button>
+      <button class="bbtn fab" id="btnAdd" aria-label="Add media"><svg class="f-star"><use href="#i-star"/></svg><svg class="f-tf"><use href="#i-movetf"/></svg></button>
     </footer>
   </section>
 
@@ -389,7 +390,6 @@ if(has)setTimeout(end,2200)})();</script>
       <div class="set-h"><b>Settings</b><button class="pp-k" id="setX" type="button" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
       <div class="set-tg"><span>Auto Arrange text layers</span><button type="button" class="ps-sw2" id="setAr" aria-label="Auto Arrange text layers"></button></div>
       <div class="set-tg"><span>Property labels</span><button type="button" class="ps-sw2" id="setLb" aria-label="Property labels"></button></div>
-      <div class="set-tg" style="display:none"><span>Vertical tool tab</span><button type="button" class="ps-sw2" id="setVt" aria-label="Vertical tool tab"></button></div>
       <div class="set-tg"><span>Dark mode</span><button type="button" class="ps-sw2 on" id="setDk" aria-label="Dark mode"></button></div>
     </div>
   </div>
@@ -443,10 +443,10 @@ if(has)setTimeout(end,2200)})();</script>
 <script src="js/auth.js"></script>
 <script src="js/me.js"></script>
 <script src="js/cloud.js"></script>
-<script src="js/dock.js"></script>
-<script src="js/fan.js"></script>
 <script src="js/rampreview.js"></script>
 <script src="js/m3layer.js"></script>
 <script src="js/ramp2.js"></script>
+<script src="js/tabs.js"></script>
+<script src="js/liquid.js"></script>
 </body>
 </html>
